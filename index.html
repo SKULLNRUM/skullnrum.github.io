@@ -350,6 +350,24 @@ main{overflow:clip}
 #crew-home .dead-bottom button{flex:1 1 0;min-width:0;grid-template-rows:30px auto;align-items:center}
 #crew-home .dead-bottom #nav-avatar{width:30px;height:30px;box-sizing:border-box;display:block;object-fit:contain;border-radius:50%;border:1px solid #67504a;background:#111}
 #crew-home .dead-bottom #nav-fallback{width:30px;height:30px;margin:0}
+/* Identity typography — unify names and titles with the existing profile name.
+   Previous typography baseline: commit 03e50d323c27d0a6561839200b6ad4dcf78ead72.
+   Dead Air header: New Rocker; other section headers: Pirata One;
+   post authors and comment authors: Almendra SC; profile and directory names: Georgia.
+   Body/composer/comments: Almendra; bottom navigation: Almendra SC (unchanged).
+   To restore previous title/name fonts without reverting later work, remove only this override.
+*/
+#crew-home h1,#crew-home h2,#crew-home h3,
+#crew-home .dead-header h1.dead-air-title,
+#crew-home :is(#feed-list,#profile-post-list) .post-author,
+#crew-home .comment-row strong,
+#crew-home #crew-directory .directory-name,
+#crew-home #signals-list .echo-name,
+#crew-home .chamber-copy>span:first-child,
+#crew-home #member-results .member-link,
+#crew-home #blocked-list>div>span{
+ font-family:Georgia,serif;font-weight:400;
+}
 </style>
 </head>
 <body><dialog id="mfa-dialog"><h2 id="mfa-title">Two-factor authentication</h2><p id="mfa-info"></p><img id="mfa-qr" alt="Authenticator setup QR code" hidden><p id="mfa-secret" hidden></p><label id="mfa-label" hidden>Six-digit code <input id="mfa-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label><button id="mfa-action" type="button">Set up authenticator</button><button id="mfa-close" type="button">Close</button><p id="mfa-status" role="status"></p></dialog>
