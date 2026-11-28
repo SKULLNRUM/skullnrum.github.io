@@ -594,7 +594,7 @@ main{overflow:clip}
    const note=document.createElement('p');note.className='interaction-note';note.setAttribute('role','status');
    async function counts(){
     const [l,m,k]=await Promise.all([db.from('post_likes').select('post_id',{count:'exact',head:true}).eq('post_id',p.id),db.from('post_likes').select('post_id').eq('post_id',p.id).eq('user_id',currentProfile.id).maybeSingle(),db.from('post_comments').select('id',{count:'exact',head:true}).eq('post_id',p.id)]);
-    liked=!!m.data;like.innerHTML=skull+' '+(l.error?'–':l.count);like.setAttribute('aria-pressed',String(liked));like.setAttribute('aria-label',liked?'Unlike post':'Like post');like.disabled=!!(l.error||m.error);reply.innerHTML=bubble+' '+(k.error?'–':k.count);reply.setAttribute('aria-label','Comments');if(l.error||m.error||k.error)note.textContent='Interactions unavailable. Check database setup.';
+    liked=!!m.data;like.innerHTML=skull;like.setAttribute('aria-pressed',String(liked));like.setAttribute('aria-label',liked?'Unlike post':'Like post');like.disabled=!!(l.error||m.error);reply.innerHTML=bubble+' '+(k.error?'–':k.count);reply.setAttribute('aria-label','Comments');if(l.error||m.error||k.error)note.textContent='Interactions unavailable. Check database setup.';
    }
    like.disabled=true;like.innerHTML=skull;reply.innerHTML=bubble;
    like.onclick=async()=>{like.disabled=true;try{const result=liked?await db.from('post_likes').delete().eq('post_id',p.id).eq('user_id',currentProfile.id):await db.from('post_likes').insert({post_id:p.id,user_id:currentProfile.id});if(result.error)note.textContent='Unable to update like.';else note.textContent='';await counts();}catch{note.textContent='Connection failed.';like.disabled=false;}};
