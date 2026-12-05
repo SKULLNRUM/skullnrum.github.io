@@ -813,93 +813,100 @@ body.tx-scroll-lock{position:fixed;inset:0;width:100%;margin:0}
 @keyframes restrictedGlyphStill{0%,12%{opacity:0}49%,64%{opacity:1}85%,100%{opacity:0}}
 @keyframes restrictedRevealStill{from{opacity:0}to{opacity:1}}
 
-/* Desktop edition: original phone layout remains the default, including touch
-   landscape. Only a wide viewport with a fine pointer and hover gets this shell. */
+/* Desktop edition 01 — The Sanctuary. Touch/mobile keeps the original layout. */
 #crew-home .tx-desktop-stage,#crew-home .tx-desktop-chat{display:contents}
 @media (min-width:1000px) and (hover:hover) and (pointer:fine){
  #crew-home{
-  --desktop-rail:clamp(184px,17vw,250px);
-  --desktop-gutter:clamp(24px,3.3vw,64px);
+  --desktop-gutter:clamp(32px,5vw,100px);
+  --sanctuary-brand-height:60px;
+  --sanctuary-nav-height:64px;
+  --sanctuary-title-height:48px;
+  --sanctuary-header-height:calc(var(--sanctuary-brand-height) + var(--sanctuary-nav-height) + var(--sanctuary-title-height));
   width:100%;max-width:none;min-height:100svh;margin:0;
-  padding:0 var(--desktop-gutter) 40px calc(var(--desktop-rail) + var(--desktop-gutter));
-  background:radial-gradient(ellipse at 70% 16%,#100c0d 0%,#080707 31%,#000 73%);
+  padding:0 var(--desktop-gutter) 64px;
+  background:#000;color:#f4f1e9;
  }
  #crew-home .dead-header{
-  margin-inline:calc(-1 * var(--desktop-gutter));padding:18px var(--desktop-gutter);
-  min-height:80px;background:#080707;border-bottom:1px solid #302321;
-  grid-template-columns:48px minmax(0,1fr) 48px;
+  position:sticky;top:0;margin-inline:calc(-1 * var(--desktop-gutter));
+  height:var(--sanctuary-header-height);min-height:var(--sanctuary-header-height);
+  padding:0 var(--desktop-gutter);grid-template-columns:48px minmax(0,1fr) 48px;
+  grid-template-rows:var(--sanctuary-brand-height) var(--sanctuary-nav-height) var(--sanctuary-title-height);
+  gap:0;background:#000;border-bottom:1px solid #292020;box-shadow:none;
  }
- #crew-home .dead-header h1{font-size:clamp(26px,2.5vw,38px);letter-spacing:.11em}
- #crew-home .dead-header h1.long-title{font-size:clamp(20px,1.9vw,29px)}
- #crew-home .dead-header h1.dead-air-title{font-size:clamp(32px,3vw,44px)}
+ #crew-home .dead-header::before{
+  content:"SKULLNRUM";grid-column:2;grid-row:1;align-self:center;text-align:center;
+  color:#f4f1e9;font:clamp(30px,3vw,45px)/1 "Pirata One",Georgia,serif;letter-spacing:.19em;
+  padding-left:.19em;
+ }
+ #crew-home .dead-header #bottle-toggle{grid-column:1;grid-row:1;justify-self:start}
+ #crew-home .dead-header #signals-toggle{grid-column:3;grid-row:1;justify-self:end}
+ #crew-home .dead-header h1{
+  grid-column:1/-1;grid-row:3;font-size:26px;letter-spacing:.13em;color:#e4ddd6;
+  border-top:1px solid #241a1b;padding:8px 0 0;width:100%;align-self:stretch;line-height:1.2;
+ }
+ #crew-home .dead-header h1.long-title{font-size:22px}
+ #crew-home .dead-header h1.dead-air-title{font-size:31px;letter-spacing:.055em}
  #crew-home .dead-bottom,#crew-home.transmission-open .dead-bottom,#crew-home.bottle-thread-open .dead-bottom{
-  position:fixed;inset:0 auto 0 0;width:var(--desktop-rail);height:100dvh;
-  transform:none;margin:0;display:flex;flex-direction:column;align-items:stretch;
-  justify-content:flex-start;gap:8px;padding:28px 15px 18px;
-  border:0;border-right:1px solid #322425;background:#080707;
-  overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  position:fixed;inset:var(--sanctuary-brand-height) 0 auto;transform:none;
+  width:min(780px,calc(100vw - 160px));height:var(--sanctuary-nav-height);margin:0 auto;
+  padding:3px 0 5px;display:flex;flex-direction:row;align-items:stretch;justify-content:center;
+  gap:clamp(12px,3vw,42px);border:0;background:#000;overflow:visible;
  }
- #crew-home .dead-bottom::before{
-  content:"SKULLNRUM";display:block;flex:0 0 auto;
-  padding:100px 0 27px;margin:0 0 20px;text-align:center;
-  background:url("assets/bird-skull.png") center 0/108px auto no-repeat;
-  color:#e8dfd4;font:clamp(23px,2.1vw,31px)/1.15 "Pirata One",Georgia,serif;
-  letter-spacing:.1em;border-bottom:1px solid #342627;
- }
+ #crew-home.transmission-open .dead-bottom{top:calc(var(--tx-top,0px) + var(--sanctuary-brand-height))}
+ #crew-home.bottle-thread-open .dead-bottom{top:calc(var(--shore-viewport-top,0px) + var(--sanctuary-brand-height))}
  #crew-home .dead-bottom button{
-  flex:0 0 auto;min-height:56px;display:grid;grid-template-columns:38px minmax(0,1fr);
-  grid-template-rows:auto;justify-items:start;align-items:center;gap:12px;
-  padding:10px 12px;text-align:left;font-size:16px;
-  border:1px solid transparent;color:#c7bcb3;background:transparent;
+  flex:1 1 0;min-width:0;display:grid;grid-template-columns:1fr;grid-template-rows:30px auto;
+  gap:5px;justify-items:center;align-content:center;text-align:center;
+  padding:2px 6px 4px;font-size:14px;letter-spacing:.05em;color:#c7beb8;
+  border:0;border-bottom:1px solid transparent;background:transparent;
  }
- #crew-home .dead-bottom button:hover,#crew-home .dead-bottom button:focus-visible{background:#171011;border-color:#422a2b;color:#eee1d7}
+ #crew-home .dead-bottom button:hover,#crew-home .dead-bottom button:focus-visible{
+  color:#fff;border-bottom-color:#8c292f;background:transparent
+ }
  #crew-home .dead-bottom button .nav-sigil,#crew-home .dead-bottom .live-sigil,#crew-home .dead-bottom #nav-avatar{justify-self:center}
- #crew-home .dead-bottom button .request-count{position:absolute;left:auto;right:9px;top:5px}
- #crew-home .dead-bottom #profile-toggle{margin-top:auto}
- #crew-home #profile-toggle .avatar-hold-ring{left:31px;top:calc(50% - 20px)}
- #crew-home .dead-bottom #profile-toggle img{width:36px;height:36px}
- #crew-home #feed-section{width:100%;max-width:1180px;margin:0 auto;padding:34px 0 44px}
- #crew-home .quiet-composer{border:1px solid #362628;background:#100c0d;padding:10px 22px;margin-bottom:18px}
- #crew-home #composer-toggle{font-size:20px;min-height:66px}
- #crew-home :is(#feed-list,#profile-post-list) article{padding:24px 20px 38px}
+ #crew-home .dead-bottom button .request-count{left:calc(50% + 13px);top:2px}
+ #crew-home #profile-toggle .avatar-hold-ring{left:50%;top:calc(50% - 29px)}
+ #crew-home .dead-bottom #profile-toggle img{width:30px;height:30px}
+ #crew-home #feed-section{width:100%;max-width:1040px;margin:0 auto;padding:36px 0 50px}
+ #crew-home #composer-toggle{font-size:20px;min-height:68px}
+ #crew-home .quiet-composer{border:0;border-bottom:1px solid #322123;background:transparent;padding:0 0 14px;margin-bottom:15px}
+ #crew-home :is(#feed-list,#profile-post-list) article{padding:25px 12px 42px}
  #crew-home :is(#feed-list,#profile-post-list) .post-body{font-size:20px;max-width:80ch}
  #crew-home :is(#feed-list,#profile-post-list) .post-avatar{width:52px;height:52px}
  #crew-home #member-profile:not([hidden]){
-  display:grid;grid-template-columns:minmax(230px,32%) minmax(0,1fr);
-  grid-template-rows:auto auto auto 1fr auto;gap:0 clamp(24px,4vw,64px);
-  min-height:calc(100svh - 140px);margin:22px auto 0;padding:0;max-width:1500px;
+  display:block;min-height:calc(100svh - var(--sanctuary-header-height));width:100%;max-width:1100px;
+  margin:0 auto;padding:18px 0 50px;background:transparent;border:0;
  }
- #crew-home #member-profile>.identity-toolbar{grid-column:1/-1;margin-bottom:24px}
- #crew-home #member-detail{grid-column:1;grid-row:2/6;align-self:start;width:100%;max-width:none;min-width:0;
-  padding:40px 16px 30px;border:1px solid #352627;background:linear-gradient(180deg,#120d0e,#080707)}
- #crew-home #member-detail .identity-avatar{width:clamp(140px,14vw,210px);height:clamp(140px,14vw,210px);margin-bottom:24px}
- #crew-home #member-detail h2{font-size:clamp(25px,2.4vw,36px)}
- #crew-home #member-detail .member-bio{font-size:17px}
- #crew-home #member-profile .profile-post-heading{grid-column:2;grid-row:2;border-top:0;border-bottom:1px solid #352627;padding:8px 0 16px;font-size:14px}
- #crew-home #profile-post-status{grid-column:2;grid-row:3}
- #crew-home #profile-post-list{grid-column:2;grid-row:4;min-width:0}
- #crew-home #profile-more{grid-column:2;grid-row:5;justify-self:center}
- #crew-home #owner-profile{width:100%;max-width:1050px;margin:24px auto}
+ #crew-home #member-profile>.identity-toolbar{margin-bottom:0}
+ #crew-home #member-detail{width:100%;max-width:740px;min-width:0;margin:auto;padding:10px 12px 44px;border:0;background:transparent}
+ #crew-home #member-detail .identity-avatar{width:clamp(155px,15vw,224px);height:clamp(155px,15vw,224px);margin-bottom:26px;border-color:#71272c}
+ #crew-home #member-detail h2{font-size:clamp(30px,3vw,44px)}
+ #crew-home #member-detail .member-tier{letter-spacing:.22em}
+ #crew-home #member-detail .member-bio{font-size:19px;max-width:55ch}
+ #crew-home #member-profile .profile-post-heading{border-top:1px solid #352627;border-bottom:0;padding:24px 12px 10px;font-size:14px}
+ #crew-home #profile-post-list{min-width:0}
+ #crew-home #profile-more{display:block;margin:18px auto}
+ #crew-home #owner-profile{width:100%;max-width:1000px;margin:24px auto}
  #crew-home .edit-identity-preview #profile-avatar{width:152px;height:152px}
- #crew-home #crew-search,#crew-home #crew-directory,#crew-home #signals-panel,#crew-home #word-panel,#crew-home #captain-panel{max-width:1180px;width:100%;margin-inline:auto}
+ #crew-home #crew-search,#crew-home #crew-directory,#crew-home #signals-panel,#crew-home #word-panel,#crew-home #captain-panel{max-width:1100px;width:100%;margin-inline:auto}
  #crew-home #crew-directory .crew-tabs button{font-size:16px}
  #crew-home #crew-directory .directory-row{padding:18px 10px}
  #crew-home #crew-directory .directory-name{font-size:19px}
  #crew-home #crew-directory .directory-member img{width:66px;height:66px}
- #crew-home #relic-player{min-height:calc(100svh - 140px);padding:20px 0;gap:22px}
- #crew-home .relic-stage{width:min(100%,64svh,720px)}
- #crew-home #bottle-panel{width:100%;max-width:1180px;margin-inline:auto}
+ #crew-home #relic-player{min-height:calc(100svh - var(--sanctuary-header-height) - 64px);padding:18px 0;gap:18px}
+ #crew-home .relic-stage{width:min(100%,calc(100svh - var(--sanctuary-header-height) - 170px),760px);min-width:min(100%,240px)}
+ #crew-home #bottle-panel{width:100%;max-width:1100px;margin-inline:auto}
  #crew-home .shore-art img{width:min(100%,640px)}
  #crew-home.bottle-thread-open{
   left:var(--shore-viewport-left,0px);width:var(--shore-viewport-width,100vw);
-  max-width:none;transform:none;padding:0 var(--desktop-gutter) 16px calc(var(--desktop-rail) + var(--desktop-gutter));
+  max-width:none;transform:none;padding:0 var(--desktop-gutter) 16px;
  }
- #crew-home.bottle-thread-open #bottle-panel.thread-open{width:100%;max-width:1180px;align-self:center}
+ #crew-home.bottle-thread-open #bottle-panel.thread-open{width:100%;max-width:1100px;align-self:center}
  #crew-home.bottle-thread-open #bottle-messages{padding:20px 12px;gap:20px}
  #crew-home .shore-letter-wrap{max-width:70%}
  #crew-home.transmission-open{
   left:var(--tx-left,0px);width:var(--tx-width,100vw);max-width:none;transform:none;
-  padding:0 var(--desktop-gutter) 18px calc(var(--desktop-rail) + var(--desktop-gutter));
+  padding:0 var(--desktop-gutter) 18px;
  }
  #crew-home.transmission-open:not(.tx-expanded):not(.tx-keyboard) #transmission-panel:not([hidden]){
   display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,29%);
@@ -913,22 +920,30 @@ body.tx-scroll-lock{position:fixed;inset:0;width:100%;margin:0}
  }
  #crew-home.transmission-open:not(.tx-expanded):not(.tx-keyboard) #transmission-stage{
   order:-2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
-  min-height:180px;aspect-ratio:16/9;background:#060505;border:1px solid #352627;text-align:center;
+  min-height:150px;max-height:50svh;aspect-ratio:16/9;background:#050404;border:1px solid #302123;text-align:center;
  }
  #crew-home.transmission-open #transmission-stage .tx-offline-moon{width:54px;height:72px}
  #crew-home.transmission-open #tx-stream-player{order:-1}
- #crew-home.transmission-open #tx-stream-frame:not(:fullscreen){max-height:none;width:100%;aspect-ratio:16/9;border:1px solid #352627}
+ #crew-home.transmission-open #tx-stream-frame:not(:fullscreen){max-height:calc(100svh - var(--sanctuary-header-height) - 175px);min-height:150px;width:100%;aspect-ratio:16/9;border:1px solid #302123}
  #crew-home.transmission-open #tx-stream-frame:fullscreen{max-height:none;width:100%;height:100%}
  #crew-home.transmission-open #tx-stream-controls{padding:12px 0}
  #crew-home.transmission-open #tx-stream-tools{gap:9px}
  #crew-home.transmission-open #tx-stream-tools button{font-size:13px;min-height:40px}
  #crew-home.transmission-open #transmission-messages{padding:16px 0}
  #crew-home.transmission-open .tx-message p{font-size:15px}
- #crew-home.transmission-open.tx-expanded{padding:0 var(--desktop-gutter) 12px}
+ #crew-home.transmission-open.tx-expanded{padding:12px var(--desktop-gutter)}
  #crew-home.transmission-open.tx-expanded #transmission-panel{max-width:1200px;width:100%;margin:auto}
  #crew-home.transmission-open.tx-expanded .tx-desktop-stage,#crew-home.transmission-open.tx-keyboard .tx-desktop-stage{display:none}
  #crew-home.transmission-open.tx-expanded .dead-bottom,#crew-home.transmission-open.tx-keyboard .dead-bottom,#crew-home.bottle-thread-open.shore-keyboard .dead-bottom{display:none}
  #crew-home .verdict-dialog{inset:0;margin:auto;border-radius:6px;width:min(100%,680px)}
+}
+@media (min-width:1000px) and (max-height:720px) and (hover:hover) and (pointer:fine){
+ #crew-home{--sanctuary-brand-height:48px;--sanctuary-nav-height:54px;--sanctuary-title-height:40px}
+ #crew-home .dead-header::before{font-size:32px}
+ #crew-home .dead-header h1{font-size:22px;padding-top:5px}
+ #crew-home .dead-header h1.dead-air-title{font-size:25px}
+ #crew-home .dead-bottom button{gap:2px;font-size:12px}
+ #crew-home #member-detail .identity-avatar{width:145px;height:145px}
 }
 
 </style>
