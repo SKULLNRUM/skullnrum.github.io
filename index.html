@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- CSP inline script hash must be regenerated whenever the main script changes. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'sha256-Tm4g4RP1SqoTrlvVqvVu8V3KCPf/WG/ex52tiKSmFWY=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2 https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.umd.min.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ivemrhhnlkabqnocreho.supabase.co; media-src 'self' blob: data: https://ivemrhhnlkabqnocreho.supabase.co; connect-src 'self' https://ivemrhhnlkabqnocreho.supabase.co wss://ivemrhhnlkabqnocreho.supabase.co https://*.livekit.cloud wss://*.livekit.cloud https://*.livekit.io wss://*.livekit.io https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.e2ee.worker.js; worker-src blob:; frame-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'sha256-xWNUo7RlUxjmRuEjdYNLqgmbVUG4gVzki1rLbEa1iTM=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2 https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.umd.min.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ivemrhhnlkabqnocreho.supabase.co; media-src 'self' blob: data: https://ivemrhhnlkabqnocreho.supabase.co; connect-src 'self' https://ivemrhhnlkabqnocreho.supabase.co wss://ivemrhhnlkabqnocreho.supabase.co https://*.livekit.cloud wss://*.livekit.cloud https://*.livekit.io wss://*.livekit.io https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.e2ee.worker.js; worker-src blob:; frame-src 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="When you die, all that’s left is bones.">
@@ -28,6 +28,11 @@ main{overflow:clip}
 .rum-content{position:absolute;inset:0;z-index:2;display:grid;align-content:center;justify-items:center;gap:clamp(12px,3vh,28px);text-align:center;pointer-events:none;opacity:0;will-change:opacity}
 .rum-bottle{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer;transform:scale(.08);opacity:.04;will-change:transform,opacity;pointer-events:auto;filter:grayscale(1) contrast(1.6);mix-blend-mode:screen}
 
+/* The Presence: supplied portrait behind the bottle. */
+.departure-presence{position:absolute;z-index:1;left:50%;top:43%;width:min(57vw,340px,39svh);height:auto;transform:translate(-34%,-50%);opacity:0;pointer-events:none;user-select:none;filter:brightness(.80) contrast(1.2);clip-path:polygon(49% .4%,63% 2%,73% 6%,79% 13%,81% 27%,82% 29%,82% 38%,79% 44%,77% 56%,70% 64%,70% 67%,84% 69%,96% 75%,99% 79%,95% 86%,87% 93%,73% 97%,51% 99.5%,32% 97%,16% 91%,7% 84%,1% 77%,4% 74%,18% 69%,32% 67%,29% 63%,23% 55%,20% 46%,19% 44%,19% 30%,22% 27%,22% 18%,25% 10%,33% 4%,42% 1%);mask-image:linear-gradient(to bottom,black 0%,black 65%,transparent 100%)}
+.departure-stage.presence-revealed .departure-presence{animation:departurePresence 4.8s ease-in-out both}
+@keyframes departurePresence{0%,100%{opacity:0}48%,60%{opacity:.42}}
+@media(max-width:600px){.departure-presence{width:min(65vw,280px,40svh);transform:translate(-37%,-50%)}}
 .departure-stage.bottle-phase{background:radial-gradient(ellipse at 50% 54%,#0b0b09 0%,#030303 34%,#000 72%)}
 .rum-label{color:#b9a27d;font:10px/1.6 Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase}
 .rum-title{margin:0;color:#fff;font:clamp(25px,4.2vw,46px)/1.18 "Pirata One",Georgia,serif;letter-spacing:.025em;text-transform:uppercase;padding:0 16px}
@@ -812,6 +817,7 @@ body.tx-scroll-lock{position:fixed;inset:0;width:100%;margin:0}
  <div class="departure-stage" id="departure-stage">
   <img class="mark" id="bird" src="assets/bird-skull.png" alt="A white bird carrying a skull against a black field">
   <div class="hint" id="hint" hidden></div>
+  <img class="departure-presence" id="departure-presence" src="data:image/webp;base64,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" alt="" aria-hidden="true" draggable="false" width="160" height="280">
   <div class="rum-content" id="rum-content">
   
   <button class="bottle-button" id="open-auth" aria-label="Open the rum bottle to enter the crew">
@@ -853,13 +859,30 @@ body.tx-scroll-lock{position:fixed;inset:0;width:100%;margin:0}
  const hint=document.getElementById('hint');
  const bottle=document.querySelector('.rum-bottle');
  const rumContent=document.getElementById('rum-content');
- const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- let ticking=false;
+ // User-controlled scroll remains available even when OS animations are reduced.
+ let ticking=false,departureBottleReady=false,departurePresenceSeen=false,departurePresenceTimer=null;
+ const departurePortrait=document.getElementById('departure-presence');
+ const departureMain=departure.closest('main');
+ const departureModal=document.getElementById('auth-modal');
+ function departurePresenceEligible(){return departureBottleReady&&!departureMain.hidden&&!departureModal.classList.contains('open')&&document.visibilityState==='visible'&&document.hasFocus();}
+ function departureRefreshPresence(){
+  clearTimeout(departurePresenceTimer);departurePresenceTimer=null;
+  if(!departurePresenceEligible()){stage.classList.remove('presence-revealed');return;}
+  if(departurePresenceSeen)return;
+  departurePresenceTimer=setTimeout(()=>{departurePresenceTimer=null;if(!departurePresenceEligible()||departurePresenceSeen)return;departurePresenceSeen=true;stage.classList.add('presence-revealed');},10000);
+ }
+ departurePortrait.addEventListener('animationend',()=>stage.classList.remove('presence-revealed'));
+ for(const event of ['pointermove','pointerdown','touchstart','keydown','wheel'])window.addEventListener(event,departureRefreshPresence,{passive:true});
+ for(const event of ['focus','blur'])window.addEventListener(event,departureRefreshPresence);
+ document.addEventListener('visibilitychange',departureRefreshPresence);
+ const departurePresenceObserver=new MutationObserver(departureRefreshPresence);
+ departurePresenceObserver.observe(departureMain,{attributes:true,attributeFilter:['hidden']});
+ departurePresenceObserver.observe(departureModal,{attributes:true,attributeFilter:['class']});
  function paintScene(){
   const travel=Math.max(1,window.innerHeight);
   const raw=(window.scrollY-departure.offsetTop)/travel;
-  const birdProgress=reduce?1:Math.max(0,Math.min(1,raw));
-  const bottleProgress=reduce?1:Math.max(0,Math.min(1,raw-1));
+  const birdProgress=Math.max(0,Math.min(1,raw));
+  const bottleProgress=Math.max(0,Math.min(1,raw-1));
   // Preserve the original bird's exact diagonal flight and scale behavior.
   const x=window.innerWidth*.48*birdProgress;
   const y=-window.innerHeight*.46*birdProgress;
@@ -874,6 +897,8 @@ body.tx-scroll-lock{position:fixed;inset:0;width:100%;margin:0}
   rumContent.style.opacity=String(Math.min(1,bottleProgress*2.3));
   rumContent.style.pointerEvents=bottleProgress>.88?'auto':'none';
   stage.classList.toggle('bottle-phase',bottleProgress>0);
+  departureBottleReady=bottleProgress>=.98;
+  departureRefreshPresence();
   ticking=false;
  }
  window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(paintScene);ticking=true;}},{passive:true});
