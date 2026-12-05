@@ -813,118 +813,136 @@ body.tx-scroll-lock{position:fixed;inset:0;width:100%;margin:0}
 @keyframes restrictedGlyphStill{0%,12%{opacity:0}49%,64%{opacity:1}85%,100%{opacity:0}}
 @keyframes restrictedRevealStill{from{opacity:0}to{opacity:1}}
 
-/* Desktop edition 01 — The Sanctuary. Touch/mobile keeps the original layout. */
+/* Desktop edition 02 — The Abyss. All original phone styles remain the default. */
 #crew-home .tx-desktop-stage,#crew-home .tx-desktop-chat{display:contents}
 @media (min-width:1000px) and (hover:hover) and (pointer:fine){
  #crew-home{
-  --desktop-gutter:clamp(32px,5vw,100px);
-  --sanctuary-brand-height:60px;
-  --sanctuary-nav-height:64px;
-  --sanctuary-title-height:48px;
-  --sanctuary-header-height:calc(var(--sanctuary-brand-height) + var(--sanctuary-nav-height) + var(--sanctuary-title-height));
+  --desktop-gutter:clamp(36px,5vw,120px);
+  --abyss-header:72px;--abyss-nav:88px;
   width:100%;max-width:none;min-height:100svh;margin:0;
-  padding:0 var(--desktop-gutter) 64px;
-  background:#000;color:#f4f1e9;
+  padding:0 var(--desktop-gutter) calc(var(--abyss-nav) + 32px);
+  background:radial-gradient(ellipse at 50% 34%,#100809 0%,#060303 29%,#000 68%);
+  color:#f4f1e9;
  }
  #crew-home .dead-header{
   position:sticky;top:0;margin-inline:calc(-1 * var(--desktop-gutter));
-  height:var(--sanctuary-header-height);min-height:var(--sanctuary-header-height);
-  padding:0 var(--desktop-gutter);grid-template-columns:48px minmax(0,1fr) 48px;
-  grid-template-rows:var(--sanctuary-brand-height) var(--sanctuary-nav-height) var(--sanctuary-title-height);
-  gap:0;background:#000;border-bottom:1px solid #292020;box-shadow:none;
+  height:var(--abyss-header);min-height:var(--abyss-header);
+  grid-template-columns:minmax(200px,1fr) minmax(0,1.5fr) minmax(200px,1fr);
+  grid-template-rows:1fr;gap:0;padding:0 var(--desktop-gutter);
+  background:linear-gradient(#000 76%,#0000);border:0;box-shadow:none;
  }
  #crew-home .dead-header::before{
-  content:"SKULLNRUM";grid-column:2;grid-row:1;align-self:center;text-align:center;
-  color:#f4f1e9;font:clamp(30px,3vw,45px)/1 "Pirata One",Georgia,serif;letter-spacing:.19em;
-  padding-left:.19em;
+  content:"SKULLNRUM";grid-column:1;grid-row:1;align-self:center;justify-self:start;
+  color:#e5ded7;font:clamp(19px,2vw,29px)/1 "Pirata One",Georgia,serif;letter-spacing:.16em;
  }
- #crew-home .dead-header #bottle-toggle{grid-column:1;grid-row:1;justify-self:start}
+ #crew-home .dead-header #bottle-toggle{grid-column:3;grid-row:1;justify-self:end;margin-right:60px}
  #crew-home .dead-header #signals-toggle{grid-column:3;grid-row:1;justify-self:end}
  #crew-home .dead-header h1{
-  grid-column:1/-1;grid-row:3;font-size:26px;letter-spacing:.13em;color:#e4ddd6;
-  border-top:1px solid #241a1b;padding:8px 0 0;width:100%;align-self:stretch;line-height:1.2;
+  grid-column:2;grid-row:1;font:20px/1.2 "Almendra SC",Georgia,serif;
+  letter-spacing:.25em;color:#b8aaa5;border:0;align-self:center;
  }
- #crew-home .dead-header h1.long-title{font-size:22px}
- #crew-home .dead-header h1.dead-air-title{font-size:31px;letter-spacing:.055em}
+ #crew-home .dead-header h1.long-title{font-size:15px;letter-spacing:.1em}
+ #crew-home .dead-header h1.dead-air-title{font-size:23px;letter-spacing:.09em;color:#cfc3bd}
  #crew-home .dead-bottom,#crew-home.transmission-open .dead-bottom,#crew-home.bottle-thread-open .dead-bottom{
-  position:fixed;inset:var(--sanctuary-brand-height) 0 auto;transform:none;
-  width:min(780px,calc(100vw - 160px));height:var(--sanctuary-nav-height);margin:0 auto;
-  padding:3px 0 5px;display:flex;flex-direction:row;align-items:stretch;justify-content:center;
-  gap:clamp(12px,3vw,42px);border:0;background:#000;overflow:visible;
+  position:fixed;inset:auto 0 0;transform:none;margin:0 auto;
+  width:min(840px,calc(100vw - 96px));height:var(--abyss-nav);
+  display:flex;flex-direction:row;align-items:center;justify-content:center;
+  gap:clamp(20px,4vw,70px);padding:9px 22px 14px;
+  border:0;background:linear-gradient(0deg,#000 28%,#000d 70%,#0000);overflow:visible;
  }
- #crew-home.transmission-open .dead-bottom{top:calc(var(--tx-top,0px) + var(--sanctuary-brand-height))}
- #crew-home.bottle-thread-open .dead-bottom{top:calc(var(--shore-viewport-top,0px) + var(--sanctuary-brand-height))}
  #crew-home .dead-bottom button{
-  flex:1 1 0;min-width:0;display:grid;grid-template-columns:1fr;grid-template-rows:30px auto;
-  gap:5px;justify-items:center;align-content:center;text-align:center;
-  padding:2px 6px 4px;font-size:14px;letter-spacing:.05em;color:#c7beb8;
-  border:0;border-bottom:1px solid transparent;background:transparent;
+  flex:1 1 0;min-width:0;min-height:58px;display:grid;grid-template-columns:1fr;grid-template-rows:30px auto;
+  align-content:center;justify-items:center;text-align:center;gap:6px;
+  padding:3px 4px;font:13px "Almendra SC",Georgia,serif;letter-spacing:.09em;
+  color:#a79b96;border:0;background:transparent;
+  transition:color .22s,filter .22s;
  }
- #crew-home .dead-bottom button:hover,#crew-home .dead-bottom button:focus-visible{
-  color:#fff;border-bottom-color:#8c292f;background:transparent
- }
+ #crew-home .dead-bottom button:hover,#crew-home .dead-bottom button:focus-visible{color:#fff;filter:drop-shadow(0 0 8px #a33b40)}
+ #crew-home .dead-bottom button:focus-visible{outline:1px solid #9b5559;outline-offset:4px}
  #crew-home .dead-bottom button .nav-sigil,#crew-home .dead-bottom .live-sigil,#crew-home .dead-bottom #nav-avatar{justify-self:center}
- #crew-home .dead-bottom button .request-count{left:calc(50% + 13px);top:2px}
+ #crew-home .dead-bottom button .request-count{left:calc(50% + 13px);top:0}
  #crew-home #profile-toggle .avatar-hold-ring{left:50%;top:calc(50% - 29px)}
  #crew-home .dead-bottom #profile-toggle img{width:30px;height:30px}
- #crew-home #feed-section{width:100%;max-width:1040px;margin:0 auto;padding:36px 0 50px}
- #crew-home #composer-toggle{font-size:20px;min-height:68px}
- #crew-home .quiet-composer{border:0;border-bottom:1px solid #322123;background:transparent;padding:0 0 14px;margin-bottom:15px}
- #crew-home :is(#feed-list,#profile-post-list) article{padding:25px 12px 42px}
+ #crew-home:has(#feed-section:not([hidden])) .dead-bottom [data-view="feed"],
+ #crew-home:has(#crew-directory:not([hidden])) .dead-bottom [data-view="crew"],
+ #crew-home:has(#member-profile:not([hidden])) .dead-bottom [data-view="profile"],
+ #crew-home:has(#owner-profile:not([hidden])) .dead-bottom [data-view="profile"],
+ #crew-home.transmission-open .dead-bottom [data-view="chat"],
+ #crew-home.relic-view .dead-bottom [data-view="restricted"]{color:#e9d8d2;filter:drop-shadow(0 0 7px #6d2226)}
+ #crew-home #feed-section{width:100%;max-width:1050px;margin:0 auto;padding:clamp(40px,9vh,115px) 0 36px}
+ #crew-home .quiet-composer{border:0;border-bottom:1px solid #302022;background:transparent;padding:0 0 12px;margin-bottom:18px}
+ #crew-home #composer-toggle{font-size:21px;min-height:68px}
+ #crew-home :is(#feed-list,#profile-post-list) article{padding:25px 4px 42px}
  #crew-home :is(#feed-list,#profile-post-list) .post-body{font-size:20px;max-width:80ch}
  #crew-home :is(#feed-list,#profile-post-list) .post-avatar{width:52px;height:52px}
  #crew-home #member-profile:not([hidden]){
-  display:block;min-height:calc(100svh - var(--sanctuary-header-height));width:100%;max-width:1100px;
-  margin:0 auto;padding:18px 0 50px;background:transparent;border:0;
+  display:block;width:100%;max-width:1100px;margin:0 auto;padding:0 0 35px;border:0;background:transparent;
+  min-height:calc(100svh - var(--abyss-header) - var(--abyss-nav));
  }
- #crew-home #member-profile>.identity-toolbar{margin-bottom:0}
- #crew-home #member-detail{width:100%;max-width:740px;min-width:0;margin:auto;padding:10px 12px 44px;border:0;background:transparent}
- #crew-home #member-detail .identity-avatar{width:clamp(155px,15vw,224px);height:clamp(155px,15vw,224px);margin-bottom:26px;border-color:#71272c}
- #crew-home #member-detail h2{font-size:clamp(30px,3vw,44px)}
- #crew-home #member-detail .member-tier{letter-spacing:.22em}
- #crew-home #member-detail .member-bio{font-size:19px;max-width:55ch}
- #crew-home #member-profile .profile-post-heading{border-top:1px solid #352627;border-bottom:0;padding:24px 12px 10px;font-size:14px}
+ #crew-home #member-profile>.identity-toolbar{margin:8px 0 0}
+ #crew-home #member-detail{
+  width:100%;max-width:800px;min-width:0;margin:auto;
+  padding:clamp(34px,8vh,110px) 12px clamp(64px,11vh,140px);
+  border:0;background:transparent;position:relative;isolation:isolate;
+ }
+ #crew-home #member-detail:has(.identity-avatar)::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  left:50%;top:clamp(34px,8vh,110px);transform:translate(-50%,-22%);
+  width:clamp(320px,39vw,620px);aspect-ratio:1;
+  background:radial-gradient(circle,transparent 0 32%,#6c222830 32.1% 32.3%,transparent 32.5% 40%,#42202650 40.1% 40.2%,transparent 40.4% 49%,#26131950 49.1% 49.25%,transparent 49.5%),radial-gradient(circle,#420e1640 0%,#22070c1a 42%,transparent 70%);
+ }
+ #crew-home #member-detail .identity-avatar{
+  width:clamp(170px,18vw,270px);height:clamp(170px,18vw,270px);
+  margin-bottom:32px;background:#030303;border:1px solid #552328;
+  box-shadow:0 0 55px #38090f50;object-fit:contain;
+ }
+ #crew-home #member-detail h2{font-size:clamp(32px,3.8vw,54px);letter-spacing:.06em}
+ #crew-home #member-detail .member-tier{font-size:12px;letter-spacing:.28em;color:#ab7778}
+ #crew-home #member-detail .member-bio{font-size:19px;font-style:italic;max-width:55ch}
+ #crew-home #member-profile .profile-post-heading{border-top:1px solid #302022;border-bottom:0;padding:24px 0 10px;letter-spacing:.23em;font-size:13px}
  #crew-home #profile-post-list{min-width:0}
  #crew-home #profile-more{display:block;margin:18px auto}
- #crew-home #owner-profile{width:100%;max-width:1000px;margin:24px auto}
- #crew-home .edit-identity-preview #profile-avatar{width:152px;height:152px}
- #crew-home #crew-search,#crew-home #crew-directory,#crew-home #signals-panel,#crew-home #word-panel,#crew-home #captain-panel{max-width:1100px;width:100%;margin-inline:auto}
+ #crew-home #owner-profile{width:100%;max-width:980px;margin:28px auto}
+ #crew-home .edit-identity-preview #profile-avatar{width:160px;height:160px}
+ #crew-home #crew-search,#crew-home #crew-directory,#crew-home #signals-panel,#crew-home #word-panel,#crew-home #captain-panel{width:100%;max-width:1120px;margin-inline:auto}
  #crew-home #crew-directory .crew-tabs button{font-size:16px}
- #crew-home #crew-directory .directory-row{padding:18px 10px}
+ #crew-home #crew-directory .directory-row{padding:18px 8px}
  #crew-home #crew-directory .directory-name{font-size:19px}
  #crew-home #crew-directory .directory-member img{width:66px;height:66px}
- #crew-home #relic-player{min-height:calc(100svh - var(--sanctuary-header-height) - 64px);padding:18px 0;gap:18px}
- #crew-home .relic-stage{width:min(100%,calc(100svh - var(--sanctuary-header-height) - 170px),760px);min-width:min(100%,240px)}
+ #crew-home #relic-player{min-height:calc(100svh - var(--abyss-header) - var(--abyss-nav) - 32px);padding:16px 0;gap:22px}
+ #crew-home .relic-stage{width:min(100%,calc(100svh - var(--abyss-header) - var(--abyss-nav) - 120px),820px);min-width:min(100%,220px)}
  #crew-home #bottle-panel{width:100%;max-width:1100px;margin-inline:auto}
  #crew-home .shore-art img{width:min(100%,640px)}
  #crew-home.bottle-thread-open{
   left:var(--shore-viewport-left,0px);width:var(--shore-viewport-width,100vw);
-  max-width:none;transform:none;padding:0 var(--desktop-gutter) 16px;
+  max-width:none;transform:none;padding:0 var(--desktop-gutter) calc(var(--abyss-nav) + 12px);
+  background:#000;
  }
  #crew-home.bottle-thread-open #bottle-panel.thread-open{width:100%;max-width:1100px;align-self:center}
  #crew-home.bottle-thread-open #bottle-messages{padding:20px 12px;gap:20px}
  #crew-home .shore-letter-wrap{max-width:70%}
  #crew-home.transmission-open{
   left:var(--tx-left,0px);width:var(--tx-width,100vw);max-width:none;transform:none;
-  padding:0 var(--desktop-gutter) 18px;
+  padding:0 var(--desktop-gutter) calc(var(--abyss-nav) + 12px);background:#000;
  }
  #crew-home.transmission-open:not(.tx-expanded):not(.tx-keyboard) #transmission-panel:not([hidden]){
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,29%);
-  gap:clamp(16px,2vw,32px);padding:22px 0 0;border:0;align-items:stretch;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,27%);
+  gap:clamp(16px,2vw,34px);padding:12px 0 0;border:0;align-items:stretch;
  }
  #crew-home.transmission-open:not(.tx-expanded):not(.tx-keyboard) .tx-desktop-stage{
   display:flex;flex-direction:column;min-width:0;min-height:0;overflow:auto;scrollbar-width:thin;
  }
  #crew-home.transmission-open:not(.tx-expanded):not(.tx-keyboard) .tx-desktop-chat{
-  display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;padding:0 0 0 18px;border-left:1px solid #352627;
+  display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;padding:0 0 0 18px;border-left:1px solid #2a1b1e;
  }
  #crew-home.transmission-open:not(.tx-expanded):not(.tx-keyboard) #transmission-stage{
-  order:-2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
-  min-height:150px;max-height:50svh;aspect-ratio:16/9;background:#050404;border:1px solid #302123;text-align:center;
+  order:-2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  min-height:150px;max-height:56svh;aspect-ratio:16/9;
+  background:radial-gradient(ellipse at center,#16090d 0%,#050203 40%,#000 75%);border:0;text-align:center;
  }
- #crew-home.transmission-open #transmission-stage .tx-offline-moon{width:54px;height:72px}
+ #crew-home.transmission-open #transmission-stage .tx-offline-moon{width:68px;height:90px}
  #crew-home.transmission-open #tx-stream-player{order:-1}
- #crew-home.transmission-open #tx-stream-frame:not(:fullscreen){max-height:calc(100svh - var(--sanctuary-header-height) - 175px);min-height:150px;width:100%;aspect-ratio:16/9;border:1px solid #302123}
+ #crew-home.transmission-open #tx-stream-frame:not(:fullscreen){max-height:calc(100svh - var(--abyss-header) - var(--abyss-nav) - 150px);min-height:140px;width:100%;aspect-ratio:16/9;border:0}
  #crew-home.transmission-open #tx-stream-frame:fullscreen{max-height:none;width:100%;height:100%}
  #crew-home.transmission-open #tx-stream-controls{padding:12px 0}
  #crew-home.transmission-open #tx-stream-tools{gap:9px}
@@ -936,14 +954,19 @@ body.tx-scroll-lock{position:fixed;inset:0;width:100%;margin:0}
  #crew-home.transmission-open.tx-expanded .tx-desktop-stage,#crew-home.transmission-open.tx-keyboard .tx-desktop-stage{display:none}
  #crew-home.transmission-open.tx-expanded .dead-bottom,#crew-home.transmission-open.tx-keyboard .dead-bottom,#crew-home.bottle-thread-open.shore-keyboard .dead-bottom{display:none}
  #crew-home .verdict-dialog{inset:0;margin:auto;border-radius:6px;width:min(100%,680px)}
+ @media (prefers-reduced-motion:no-preference){
+  #crew-home :is(#member-profile,#feed-section,#crew-directory,#signals-panel,#word-panel):not([hidden]){animation:abyssEmergence .6s ease-out both}
+ }
+ @keyframes abyssEmergence{from{opacity:0}to{opacity:1}}
 }
 @media (min-width:1000px) and (max-height:720px) and (hover:hover) and (pointer:fine){
- #crew-home{--sanctuary-brand-height:48px;--sanctuary-nav-height:54px;--sanctuary-title-height:40px}
- #crew-home .dead-header::before{font-size:32px}
- #crew-home .dead-header h1{font-size:22px;padding-top:5px}
- #crew-home .dead-header h1.dead-air-title{font-size:25px}
+ #crew-home{--abyss-header:58px;--abyss-nav:70px}
+ #crew-home .dead-header::before{font-size:21px}
+ #crew-home .dead-bottom{padding-top:3px;padding-bottom:6px}
  #crew-home .dead-bottom button{gap:2px;font-size:12px}
- #crew-home #member-detail .identity-avatar{width:145px;height:145px}
+ #crew-home #member-detail{padding-top:30px;padding-bottom:56px}
+ #crew-home #member-detail:has(.identity-avatar)::before{top:30px;width:330px}
+ #crew-home #member-detail .identity-avatar{width:160px;height:160px}
 }
 
 </style>
