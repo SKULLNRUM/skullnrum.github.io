@@ -24,7 +24,7 @@
   room.dataset.playing=String(unsealed&&play.getAttribute('aria-label')==='Pause');
   state.textContent=mode==='unsealed'?'THE SEAL IS BROKEN':mode==='earned'?'THE FOUR ARE FOUND':mode==='checking'?'SEEKING THY RECORD':'THE RECORDING IS SEALED';
   diamonds.forEach((x,i)=>x.classList.toggle('found',i<count));
-  progress.setAttribute('aria-label',count+' of 4 verified relics');
+  progress.setAttribute('aria-label',count+' of 4 collected relics');
   transport.hidden=!unsealed;
   if(home.hidden)revealed=false;
   if(unsealed&&!room.hidden&&!home.hidden&&!revealed){revealed=true;room.classList.add('archive-reveal');}
