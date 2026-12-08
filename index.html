@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- CSP inline script hash must be regenerated whenever the main script changes. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'sha256-JDEEmrAVsO5a+yeRfi5PanK4251KGLT3ccj+y1HFTco=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2 https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.umd.min.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ivemrhhnlkabqnocreho.supabase.co; media-src 'self' blob: data: https://ivemrhhnlkabqnocreho.supabase.co; connect-src 'self' https://ivemrhhnlkabqnocreho.supabase.co wss://ivemrhhnlkabqnocreho.supabase.co https://*.livekit.cloud wss://*.livekit.cloud https://*.livekit.io wss://*.livekit.io https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.e2ee.worker.js; worker-src blob:; frame-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'sha256-DePI3pH6K1+BBbXL145zLIodP6EuGej5fpLTXDEHL6c=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2 https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.umd.min.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ivemrhhnlkabqnocreho.supabase.co; media-src 'self' blob: data: https://ivemrhhnlkabqnocreho.supabase.co; connect-src 'self' https://ivemrhhnlkabqnocreho.supabase.co wss://ivemrhhnlkabqnocreho.supabase.co https://*.livekit.cloud wss://*.livekit.cloud https://*.livekit.io wss://*.livekit.io https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.e2ee.worker.js; worker-src blob:; frame-src 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="SKULLNRUM INC.">
@@ -1035,7 +1035,7 @@ body.tx-scroll-lock{position:fixed;inset:0;width:100%;margin:0}
  <div id="recovery-panel" hidden><h2>Recover your account</h2><form id="recovery-form"><label for="new-password">New password</label><input id="new-password" type="password" minlength="8" required autocomplete="new-password"><label for="confirm-password">Confirm password</label><input id="confirm-password" type="password" minlength="8" required autocomplete="new-password"><button class="submit" type="submit">Reset password</button><p id="recovery-status" role="status"></p></form></div><div id="account-view" hidden><h2 id="account-name"></h2><p id="account-role"></p><button class="submit" id="signout" type="button">Sign out</button></div>
  </div>
 </div>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script>
 <div id="restricted-eclipse" hidden aria-hidden="true"><div class="eclipse-glyph"><img src="assets/restricted-eclipse.webp" alt="" width="320" height="320" draggable="false" loading="eager" decoding="async"></div></div>
 <script>
 (() => {
@@ -1090,35 +1090,6 @@ body.tx-scroll-lock{position:fixed;inset:0;width:100%;margin:0}
  window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(paintScene);ticking=true;}},{passive:true});
  window.addEventListener('resize',paintScene);paintScene();
 
-})();
-</script>
-<script>
-(() => {
- let started=false, timer=0, sdkScript=null, openingRequested=false;
- const modal=document.getElementById('auth-modal'), open=document.getElementById('open-auth'), close=document.getElementById('close-auth'), message=document.getElementById('form-message'), form=document.getElementById('auth-form');
- function pendingOpen(){openingRequested=true;modal.classList.add('open');document.body.classList.add('modal-open');message.textContent='Connecting to the crew…';}
- function pendingClose(){openingRequested=false;modal.classList.remove('open');document.body.classList.remove('modal-open');}
- function pendingSubmit(e){e.preventDefault();message.textContent='Connecting to the crew…';}
- open.addEventListener('click',pendingOpen);close.addEventListener('click',pendingClose);form.addEventListener('submit',pendingSubmit);
- function start(){
-  if(started)return;
-  started=true;clearTimeout(timer);
-  if(sdkScript){sdkScript.onload=null;sdkScript.onerror=null;}
-  open.removeEventListener('click',pendingOpen);close.removeEventListener('click',pendingClose);form.removeEventListener('submit',pendingSubmit);
-  if(openingRequested)message.textContent='';
-  try{startCommunity();if(openingRequested){if(window.supabase?.createClient)open.click();else message.textContent='Connection unavailable. Please reload.';}}
-  catch(error){console.error('Community startup failed',error);open.addEventListener('click',()=>{pendingOpen();message.textContent='Connection unavailable. Please reload.';});close.addEventListener('click',pendingClose);form.addEventListener('submit',e=>{e.preventDefault();message.textContent='Connection unavailable. Please reload.';});if(openingRequested)message.textContent='Connection unavailable. Please reload.';}
- }
- function loadSdk(retry=false){
-  if(started)return;
-  if(window.supabase?.createClient){start();return;}
-  const script=document.createElement('script');sdkScript=script;script.async=true;
-  script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2'+(retry?'?retry=1':'');
-  function failed(){clearTimeout(timer);script.onload=null;script.onerror=null;script.remove();if(retry)start();else loadSdk(true);}
-  script.onload=()=>{clearTimeout(timer);if(window.supabase?.createClient)start();else failed();};
-  script.onerror=failed;timer=setTimeout(failed,6000);document.head.append(script);
- }
- function startCommunity(){
  const modal=document.getElementById('auth-modal');
  const open=document.getElementById('open-auth');
  const close=document.getElementById('close-auth');
@@ -1879,8 +1850,6 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
  function revealInvitation(){modal.classList.add('open');document.body.classList.add('modal-open');letter.hidden=false;form.hidden=true;tabs.hidden=true;title.textContent='A letter awaits.';}
  if(inviteMatch){revealInvitation();document.getElementById('accept-invitation').disabled=true;}
  if(db){refreshAccount().then(async()=>{if(inviteMatch&&!currentProfile&&admission.hidden){revealInvitation();const valid=await registrationState();document.getElementById('accept-invitation').disabled=!valid;}}).catch(()=>{if(inviteMatch){revealInvitation();note.textContent='Connection unavailable. Please reload.';}});}else if(inviteMatch){note.textContent='Connection unavailable. Please reload.';}
- }
- loadSdk();
 })();
 </script>
 </body>
