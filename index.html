@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- CSP inline script hash must be regenerated whenever the main script changes. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'sha256-/KoGo5EbYlMfl2+pgdBAfOBPgEF1tVgCarQe/IShhz4=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2 https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.umd.min.js https://skullnrum.github.io/assets/hidden-passage.js https://skullnrum.github.io/assets/restricted-archive.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ivemrhhnlkabqnocreho.supabase.co; media-src 'self' blob: data: https://ivemrhhnlkabqnocreho.supabase.co; connect-src 'self' https://ivemrhhnlkabqnocreho.supabase.co wss://ivemrhhnlkabqnocreho.supabase.co https://*.livekit.cloud wss://*.livekit.cloud https://*.livekit.io wss://*.livekit.io https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.e2ee.worker.js; worker-src blob:; frame-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'sha256-N4NFkvX0nPvYTKatYaFgGXhywZrDxrk+kGy/3WACIeo=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2 https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.umd.min.js https://skullnrum.github.io/assets/hidden-passage.js https://skullnrum.github.io/assets/restricted-archive.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ivemrhhnlkabqnocreho.supabase.co; media-src 'self' blob: data: https://ivemrhhnlkabqnocreho.supabase.co; connect-src 'self' https://ivemrhhnlkabqnocreho.supabase.co wss://ivemrhhnlkabqnocreho.supabase.co https://*.livekit.cloud wss://*.livekit.cloud https://*.livekit.io wss://*.livekit.io https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.e2ee.worker.js; worker-src blob:; frame-src 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="SKULLNRUM INC.">
@@ -1947,22 +1947,22 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
  const requiredVoyageRelics=new Set(['sacred-om','mother-flame','eye-of-dawn','sunless-compass']);
  const voyageMarkers={'sacred-om':'voyage-sacred-om','mother-flame':'voyage-mother-flame','eye-of-dawn':'voyage-eye-of-dawn','sunless-compass':'isle-sunless-compass'};
  const voyageNames={'sacred-om':'The Sacred Om','mother-flame':'The Mother Flame','eye-of-dawn':'The Eye of Dawn','sunless-compass':'The Sunless Compass'};
- async function loadVoyageProgress(uid,verifiedRows){
-  const verified=new Set((verifiedRows||[]).map(x=>x.relic_id).filter(id=>requiredVoyageRelics.has(id)));
-  const collected=new Set(verified);
-  const [saved,reports]=await Promise.all([
-   db.from('voyage_saved_progress').select('discovery_id').eq('member_id',uid),
-   db.from('voyage_discovery_reports').select('relic_id,status').eq('member_id',uid)
-  ]);
-  const marks=new Set((saved.data||[]).map(x=>x.discovery_id));
+ async function syncVoyageRelics(uid){
   let local=new Set();try{const raw=JSON.parse(localStorage.getItem('skullnrum.sea.discoveries.account.'+uid)||'[]');if(Array.isArray(raw))local=new Set(raw);}catch{}
-  const statuses=new Map((reports.data||[]).map(x=>[x.relic_id,x.status]));
-  for(const [id,marker] of Object.entries(voyageMarkers)){
-   if(marks.has(marker)||local.has(marker)||statuses.has(id))collected.add(id);
-   if(local.has(marker)&&!marks.has(marker))await db.from('voyage_saved_progress').insert({member_id:uid,discovery_id:marker});
-   if(collected.has(id)&&!verified.has(id)&&!statuses.has(id))await db.from('voyage_discovery_reports').insert({relic_id:id});
+  const saved=await db.from('voyage_saved_progress').select('discovery_id').eq('member_id',uid);
+  const markers=new Set((saved.data||[]).map(x=>x.discovery_id));
+  let partial=!!saved.error;
+  for(const marker of Object.values(voyageMarkers)){
+   if(currentProfile?.id!==uid)break;
+   if(local.has(marker)&&!markers.has(marker)){try{const {error}=await db.from('voyage_saved_progress').insert({member_id:uid,discovery_id:marker});if(error&&error.code!=='23505')partial=true;}catch{partial=true;}}
   }
-  return {verified,collected,statuses,partial:!!(saved.error||reports.error)};
+  return {local,partial};
+ }
+ function voyageDisplayProgress(rows,sync){
+  const earned=new Set((rows||[]).map(x=>x.relic_id).filter(id=>requiredVoyageRelics.has(id)));
+  const collected=new Set(earned);
+  for(const [id,marker] of Object.entries(voyageMarkers))if(sync.local.has(marker))collected.add(id);
+  return {earned,collected,partial:sync.partial||collected.size>earned.size};
  }
  const lockStatus=document.getElementById('relic-lock-status'),relicRoom=document.getElementById('relic-player');
  let unlockVersion=0,unlockUid=null,unlockUntil=0,unlockTimer=0;
@@ -1976,6 +1976,7 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
   const valid=()=>v===unlockVersion&&currentProfile?.id===uid&&!home.hidden&&!relicRoom.hidden;
   if(!uid||!db||!valid())return;
   try{
+   const sync=await syncVoyageRelics(uid);if(!valid())return;
    const [relics,reward]=await Promise.all([
     db.from('member_voyage_relics').select('relic_id').eq('member_id',uid),
     db.from('member_voyage_rewards').select('reward_id').eq('member_id',uid).eq('reward_id','lost-recording-i').maybeSingle()
@@ -1983,9 +1984,8 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
    if(!valid())return;if(relics.error||reward.error)throw Error('Verification failed');
    const count=new Set((relics.data||[]).map(x=>x.relic_id).filter(id=>requiredVoyageRelics.has(id))).size;
    if(!reward.data||count!==requiredVoyageRelics.size){
-    const progress=await loadVoyageProgress(uid,relics.data);
-    if(!valid())return;
-    lockStatus.textContent=progress.collected.size+' / 4 relics collected · '+count+' verified'+(progress.partial?' · Sync incomplete':progress.collected.size>count?' · Awaiting verification':' · The recording is sealed');return;
+    const progress=voyageDisplayProgress(relics.data,sync);
+    lockStatus.textContent=progress.collected.size+' / 4 relics collected'+(progress.partial?' · Saving to thy account':' · The recording is sealed');return;
    }
    const {data,error}=await db.storage.from('voyage-reward-audio').createSignedUrl('lost-recording-i.mp3',300);
    if(!valid())return;
@@ -1993,7 +1993,7 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
    relicAudio.src=data.signedUrl;unlockUid=uid;unlockUntil=Date.now()+280000;relicPlay.disabled=false;relicNext.disabled=relicTracks.length<2;
    lockStatus.textContent='The Lost Recording · Unsealed';
    unlockTimer=setTimeout(function renew(){if(!valid())return;if(!relicAudio.paused){unlockTimer=setTimeout(renew,30000);return;}refreshRelicUnlock();},240000);
-  }catch{if(valid())lockStatus.textContent='Unable to verify thy discoveries. Reopen Restricted to retry.';}
+  }catch{if(valid())lockStatus.textContent='Unable to load thy discoveries. Reopen Restricted to retry.';}
  }
  const unlockObserver=new MutationObserver(()=>{if(home.hidden||relicRoom.hidden)lockRecording();else refreshRelicUnlock();});
  unlockObserver.observe(home,{attributes:true,attributeFilter:['hidden']});unlockObserver.observe(relicRoom,{attributes:true,attributeFilter:['hidden']});
@@ -2021,6 +2021,7 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
   cabinet.append(element('p','Seeking thy discoveries…','relic-empty'));
   try{
    if(!db)throw Error('Connection unavailable');
+   const sync=await syncVoyageRelics(uid);if(!valid())return;
    const [relics,rewards]=await Promise.all([
     db.from('member_voyage_relics').select('relic_id,earned_at,voyage_relic_definitions(name,lore)').eq('member_id',uid).order('earned_at'),
     db.from('member_voyage_rewards').select('reward_id,earned_at').eq('member_id',uid)
@@ -2033,9 +2034,9 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
     const card=element('article','','voyage-relic'),date=element('time',new Date(row.earned_at).toLocaleDateString());
     date.dateTime=row.earned_at;card.append(element('h3',item.name),element('p',item.lore),date);cabinet.append(card);
    }
-   const progress=await loadVoyageProgress(uid,relics.data);if(!valid())return;
-   cabinet.prepend(element('p',progress.collected.size+' / 4 relics collected · '+progress.verified.size+' verified'+(progress.partial?' · Sync incomplete':''),'relic-empty'));
-   for(const id of progress.collected){if(progress.verified.has(id))continue;const card=element('article','','voyage-relic');card.append(element('h3',voyageNames[id]),element('p',progress.statuses.get(id)==='rejected'?'Collected · verification declined':'Collected · awaiting verification'));cabinet.append(card);}
+   const progress=voyageDisplayProgress(relics.data,sync);
+   cabinet.prepend(element('p',progress.collected.size+' / 4 relics collected'+(progress.partial?' · Saving to thy account':''),'relic-empty'));
+   for(const id of progress.collected){if(progress.earned.has(id))continue;const card=element('article','','voyage-relic');card.append(element('h3',voyageNames[id]),element('p','Collected · Sync pending'));cabinet.append(card);}
    if(!progress.collected.size)cabinet.append(element('p','The sea hath yet to reveal its secrets to thee.','relic-empty'));
    if(!(rewards.data||[]).some(x=>x.reward_id==='lost-recording-i'))return;
    const reward=element('article','','voyage-recording'),status=element('p',''),button=element('button','Hear the recording');
