@@ -5,7 +5,7 @@ function installGhostShipDisplay(){
   const descriptor=Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype,'srcdoc');
   if(!descriptor?.get||!descriptor?.set)return;
   const entry="<script>\n(()=>{'use strict';const $=id=>document.getElementById(id);";
-  const patchUrl=new URL('./ghost-ship-display.js?v=1',location.href).href;
+  const patchUrl=new URL('./ghost-ship-display.js?v=2',location.href).href;
   Object.defineProperty(frame,'srcdoc',{
     configurable:true,enumerable:descriptor.enumerable,
     get(){return descriptor.get.call(this);},
