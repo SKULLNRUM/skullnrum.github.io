@@ -1,4 +1,24 @@
 
+function installVoyageMapNavigation(){
+ const header=document.querySelector('#sea > header');
+ if(!header||document.getElementById('return-restricted'))return;
+ const link=document.createElement('a');
+ link.id='return-restricted';link.href='./?view=restricted';link.textContent='← Restricted';link.setAttribute('aria-label','Return to Restricted');
+ const title=header.firstElementChild;
+ if(!title)return;title.prepend(link);
+ const style=document.createElement('style');
+ style.textContent=`
+ #sea > header{height:auto;min-height:68px;gap:8px}
+ #sea > header > div:first-child{min-width:0}
+ #sea > header > div:last-child{flex-wrap:wrap;justify-content:flex-end}
+ #return-restricted{color:#c7b49a;font:12px Georgia,serif;display:inline-flex;min-height:30px;align-items:center;text-decoration:none;padding:3px 6px 3px 0;touch-action:manipulation}
+ #return-restricted:focus-visible{outline:1px solid #bba17e;outline-offset:2px}
+ @media(max-width:600px){#sea > header{padding:5px 10px;min-height:70px}#sea > header small{display:none}#sea > header h1{font-size:clamp(13px,3.5vw,20px)}#sea > header button{padding:5px 7px;min-height:34px}#return-restricted{min-height:36px}}
+ `;
+ document.head.append(style);
+}
+function installVoyageEnhancements(){installVoyageMapNavigation();installGhostShipDisplay();}
+
 function installGhostShipDisplay(){
   const frame=document.getElementById('game'), voyage=document.getElementById('voyage');
   if(!(frame instanceof HTMLIFrameElement)||!voyage||frame.title!=='Ghost Ship')return;
@@ -28,4 +48,4 @@ function installGhostShipDisplay(){
   `;
   document.head.append(style);
 }
-(async()=>{'use strict';const out=document.getElementById('voyage-load-status');try{if(!window.supabase)throw Error('Connection unavailable. Reload to retry.');const db=window.supabase.createClient('https://ivemrhhnlkabqnocreho.supabase.co','sb_publishable_UVv8yWhWE90HBtwArXyh2g_VXETnlKh');const {data:{user},error}=await db.auth.getUser();if(error||!user)throw Error('Sign in to SKULLNRUM before entering.');const [access,profile]=await Promise.all([db.rpc('can_access_crew'),db.from('profiles').select('deletion_pending').eq('id',user.id).single()]);if(access.error||!access.data||profile.error||profile.data.deletion_pending)throw Error('Complete thy sign-in before entering.');out.textContent='Unfolding the sea chart…';const paths=[5,14,13,1].flatMap((n,g)=>Array.from({length:n},(_,i)=>'voyage-data/part-0'+g+'-'+String(i).padStart(2,'0')+'.txt'));const parts=[];for(let i=0;i<paths.length;i+=6){const batch=await Promise.all(paths.slice(i,i+6).map(async p=>{const r=await fetch(p);if(!r.ok)throw Error('The chart is incomplete. Reload to retry.');return r.text();}));parts.push(...batch);}const source=parts.join('');const bytes=new TextEncoder().encode(source);const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');if(digest!=='673ecd0438a2f3b747d45a392dc0b4245faf1cecf66146a8cff88a70a169b424')throw Error('The chart could not be verified. Reload to retry.');document.open();document.write(source);document.close();try{if(document.getElementById('voyage'))installGhostShipDisplay();else document.addEventListener('DOMContentLoaded',installGhostShipDisplay,{once:true});}catch(e){console.warn('Ghost Ship display enhancement unavailable',e);}}catch(e){out.textContent=e instanceof Error?e.message:'The passage is unavailable.';}})();
+(async()=>{'use strict';const out=document.getElementById('voyage-load-status');try{if(!window.supabase)throw Error('Connection unavailable. Reload to retry.');const db=window.supabase.createClient('https://ivemrhhnlkabqnocreho.supabase.co','sb_publishable_UVv8yWhWE90HBtwArXyh2g_VXETnlKh');const {data:{user},error}=await db.auth.getUser();if(error||!user)throw Error('Sign in to SKULLNRUM before entering.');const [access,profile]=await Promise.all([db.rpc('can_access_crew'),db.from('profiles').select('deletion_pending').eq('id',user.id).single()]);if(access.error||!access.data||profile.error||profile.data.deletion_pending)throw Error('Complete thy sign-in before entering.');out.textContent='Unfolding the sea chart…';const paths=[5,14,13,1].flatMap((n,g)=>Array.from({length:n},(_,i)=>'voyage-data/part-0'+g+'-'+String(i).padStart(2,'0')+'.txt'));const parts=[];for(let i=0;i<paths.length;i+=6){const batch=await Promise.all(paths.slice(i,i+6).map(async p=>{const r=await fetch(p);if(!r.ok)throw Error('The chart is incomplete. Reload to retry.');return r.text();}));parts.push(...batch);}const source=parts.join('');const bytes=new TextEncoder().encode(source);const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');if(digest!=='673ecd0438a2f3b747d45a392dc0b4245faf1cecf66146a8cff88a70a169b424')throw Error('The chart could not be verified. Reload to retry.');document.open();document.write(source);document.close();try{if(document.getElementById('voyage'))installVoyageEnhancements();else document.addEventListener('DOMContentLoaded',installVoyageEnhancements,{once:true});}catch(e){console.warn('Ghost Ship display enhancement unavailable',e);}}catch(e){out.textContent=e instanceof Error?e.message:'The passage is unavailable.';}})();
