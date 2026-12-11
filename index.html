@@ -1232,7 +1232,7 @@ body.tx-scroll-lock{position:fixed;inset:0;width:100%;margin:0}
  const bottle=document.querySelector('.rum-bottle');
  const rumContent=document.getElementById('rum-content');
  // User-controlled scroll remains available even when OS animations are reduced.
- let ticking=false,departureBottleReady=false,departurePresenceSeen=false,departurePresenceTimer=null;
+ let ticking=false,departureBottleReady=false,departurePresenceSeen=false,departurePresenceTimer=null,departureSceneFrozen=false;
  const departurePortrait=document.getElementById('departure-presence');
  const departureMain=departure.closest('main');
  const departureModal=document.getElementById('auth-modal');
@@ -1251,13 +1251,15 @@ body.tx-scroll-lock{position:fixed;inset:0;width:100%;margin:0}
  departurePresenceObserver.observe(departureMain,{attributes:true,attributeFilter:['hidden']});
  departurePresenceObserver.observe(departureModal,{attributes:true,attributeFilter:['class']});
  function paintScene(){
-  const travel=Math.max(1,window.innerHeight);
-  const raw=(window.scrollY-departure.offsetTop)/travel;
+  ticking=false;
+  if(departureMain.hidden||departureSceneFrozen)return;
+  const travel=Math.max(1,stage.clientHeight);
+  const raw=-departure.getBoundingClientRect().top/travel;
   const birdProgress=Math.max(0,Math.min(1,raw));
   const bottleProgress=Math.max(0,Math.min(1,raw-1));
   // Preserve the original bird's exact diagonal flight and scale behavior.
   const x=window.innerWidth*.48*birdProgress;
-  const y=-window.innerHeight*.46*birdProgress;
+  const y=-travel*.46*birdProgress;
   const birdScale=1-.88*birdProgress;
   bird.style.transform='translate(calc(-50% + '+x+'px),calc(-50% + '+y+'px)) scale('+birdScale+')';
   bird.style.opacity=String(1-Math.max(0,(birdProgress-.78)/.22));
@@ -1268,13 +1270,20 @@ body.tx-scroll-lock{position:fixed;inset:0;width:100%;margin:0}
   bottle.style.opacity=String(.025+.975*Math.min(1,bottleProgress*2.15));
   rumContent.style.opacity=String(Math.min(1,bottleProgress*2.3));
   rumContent.style.pointerEvents=bottleProgress>.88?'auto':'none';
+  const entryButton=rumContent.querySelector('#open-auth');
+  entryButton.style.pointerEvents=bottleProgress>.88?'auto':'none';
+  entryButton.tabIndex=bottleProgress>.88?0:-1;
   stage.classList.toggle('bottle-phase',bottleProgress>0);
   departureBottleReady=bottleProgress>=.98;
   departureRefreshPresence();
   ticking=false;
  }
  window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(paintScene);ticking=true;}},{passive:true});
- window.addEventListener('resize',paintScene);paintScene();
+ window.addEventListener('resize',paintScene);
+ const departureLayoutObserver=new MutationObserver(()=>{departureSceneFrozen=departureModal.classList.contains('open');if(!departureSceneFrozen)requestAnimationFrame(paintScene);});
+ departureLayoutObserver.observe(departureModal,{attributes:true,attributeFilter:['class']});
+ departureLayoutObserver.observe(departureMain,{attributes:true,attributeFilter:['hidden']});
+ window.addEventListener('pageshow',()=>requestAnimationFrame(paintScene));paintScene();
 
  const modal=document.getElementById('auth-modal');
  const open=document.getElementById('open-auth');
@@ -1986,8 +1995,8 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
   submit.textContent=creating?'Create account':'Sign in';
   message.textContent='';
  }
- function show(){modal.classList.add('open');document.body.classList.add('modal-open');setMode('signin');refreshAccount();document.getElementById('email').focus();}
- function hide(){modal.classList.remove('open');document.body.classList.remove('modal-open');open.focus();}
+ function show(){departureSceneFrozen=true;modal.classList.add('open');document.body.classList.add('modal-open');setMode('signin');refreshAccount();document.getElementById('email').focus({preventScroll:true});}
+ function hide(){modal.classList.remove('open');document.body.classList.remove('modal-open');departureSceneFrozen=false;if(!intro.hidden)open.focus({preventScroll:true});requestAnimationFrame(paintScene);}
  open.addEventListener('click',show);close.addEventListener('click',hide);
  signin.addEventListener('click',()=>setMode('signin'));create.addEventListener('click',()=>setMode('create'));
  modal.addEventListener('click',e=>{if(e.target===modal)hide();});
