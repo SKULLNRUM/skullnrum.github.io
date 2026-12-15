@@ -1399,6 +1399,7 @@ body.tx-scroll-lock{position:fixed;inset:0;width:100%;margin:0}
 #crew-home .personal-sigil-owner img{width:52px;height:52px;object-fit:contain}
 #crew-home #personal-sigil-status{color:#a99b88;font-size:13px}
 </style>
+<link rel="stylesheet" href="assets/captains-ledger.css?v=1">
 </head>
 <body><dialog id="insignia-detail-dialog" aria-labelledby="insignia-detail-name"><div id="insignia-detail-art-wrap"><img id="insignia-detail-art" alt="" draggable="false"></div><h2 id="insignia-detail-name"></h2><p id="insignia-detail-earned"></p><button id="insignia-detail-close" type="button" autofocus>Close</button></dialog><dialog id="mfa-dialog"><h2 id="mfa-title">Two-factor authentication</h2><p id="mfa-info"></p><img id="mfa-qr" alt="Authenticator setup QR code" hidden><p id="mfa-secret" hidden></p><label id="mfa-label" hidden>Six-digit code <input id="mfa-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label><button id="mfa-action" type="button">Set up authenticator</button><button id="mfa-close" type="button">Close</button><p id="mfa-status" role="status"></p></dialog>
 <main>
@@ -1421,18 +1422,27 @@ body.tx-scroll-lock{position:fixed;inset:0;width:100%;margin:0}
 <div class="modal-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
  <div class="auth-panel">
   <button class="close" id="close-auth" aria-label="Close">×</button>
-  <p class="auth-kicker">The crew</p>
+  <header class="ledger-masthead">
+   <img class="ledger-crest" src="assets/bird-skull.png" alt="" width="64" height="64">
+   <p class="auth-kicker">SKULLNRUM</p>
+   <p class="ledger-motto">When you die all that’s left is bones</p>
+   <div class="ledger-engraving" role="img" aria-label="Antique ink engraving of a sailing ship at sea"></div>
+  </header>
   <h2 class="auth-title" id="auth-title">Come aboard.</h2>
+  <h2 class="ledger-heading">The Captain’s Ledger</h2>
+  <p class="ledger-invitation">Become a pirate. Leave the world behind.</p>
+  <div class="ledger-divider" aria-hidden="true"><img src="assets/founders-sun.svg" alt="" width="28" height="28"></div>
   <div class="tabs" role="tablist" aria-label="Account access">
    <button class="tab" id="signin-tab" role="tab" aria-selected="true" aria-controls="auth-form">Sign in</button>
-   <button hidden disabled class="tab" id="create-tab" role="tab" aria-selected="false" aria-controls="auth-form">Create account</button>
+   <button hidden disabled class="tab" id="create-tab" role="tab" aria-selected="false" aria-controls="auth-form">Not yet sworn aboard?</button>
   </div>
   <form id="auth-form">
-   <div class="field" id="name-field" hidden><label for="display-name">Crew name</label><input id="display-name" name="displayName" autocomplete="nickname"></div>
-   <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-   <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" minlength="8" required></div>
-   <button class="submit" id="submit-auth" type="submit">Sign in</button>
-   <button type="button" id="forgot-password">Forgot password?</button> <button type="button" id="resend-verification">Resend verification email</button><p class="form-message" id="form-message" aria-live="polite"></p>
+   <div class="field" id="name-field" hidden><label for="display-name">Thy crew name</label><input id="display-name" name="displayName" autocomplete="nickname"></div>
+   <div class="field"><label for="email">I. Thy name <span class="ledger-field-hint">— email</span></label><input id="email" name="email" type="email" autocomplete="email" required></div>
+   <div class="field"><label for="password">II. Thy secret <span class="ledger-field-hint">— password</span></label><input id="password" name="password" type="password" autocomplete="current-password" minlength="8" required></div>
+   <button type="button" id="forgot-password">Forgotten thy secret?</button>
+   <button class="submit" id="submit-auth" type="submit" title="Break the seal">Sign in</button>
+   <button type="button" id="resend-verification">Resend verification email</button><p class="form-message" id="form-message" aria-live="polite"></p>
   </form>
   <p class="fineprint" id="registration-note">Registration by invitation.</p><div id="invitation-letter" hidden style="text-align:center;border:1px solid #665538;padding:22px;margin:12px 0;background:#17130f"><img src="assets/bird-skull.png" alt="SKULLNRUM seal" style="width:80px;height:80px;object-fit:contain"><p style="color:#b9a27d">PRIVATE CORRESPONDENCE</p><h2>By invitation of the Captain</h2><p>You have been summoned to The Crew.</p><button class="submit" id="accept-invitation" type="button">Break the seal</button></div><div id="admission" hidden><label for="admission-name">Crew name</label><input id="admission-name" maxlength="24" autocomplete="nickname"><button class="submit" id="admission-submit" type="button">Join The Crew</button><p id="admission-status" role="status"></p></div>
  <div id="recovery-panel" hidden><h2>Recover your account</h2><form id="recovery-form"><label for="new-password">New password</label><input id="new-password" type="password" minlength="8" required autocomplete="new-password"><label for="confirm-password">Confirm password</label><input id="confirm-password" type="password" minlength="8" required autocomplete="new-password"><button class="submit" type="submit">Reset password</button><p id="recovery-status" role="status"></p></form></div><div id="account-view" hidden><h2 id="account-name"></h2><p id="account-role"></p><button class="submit" id="signout" type="button">Sign out</button></div>

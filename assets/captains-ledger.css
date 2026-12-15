@@ -1,0 +1,56 @@
+/* The Captain's Ledger — actual photographic crops from the approved artwork.
+   All rules are scoped to account entry; authentication JS and CSP are unchanged. */
+#auth-modal{background:radial-gradient(ellipse at 12% 14%,rgba(132,64,20,.23),transparent 46%),radial-gradient(ellipse at 50% 55%,#241811,#050403 78%);backdrop-filter:none;overflow-y:auto;overscroll-behavior:contain;padding:18px 12px calc(18px + env(safe-area-inset-bottom));align-items:start;scrollbar-color:#654528 #130c08}
+#auth-modal.open{display:grid;justify-items:center}
+#auth-modal .auth-panel{--ledger-ink:#302014;--ledger-photo:url("ledger-photo-sprite.webp");isolation:isolate;width:min(100%,480px);max-width:480px;margin:auto 0;padding:25px clamp(25px,7.2vw,47px) 30px;border:0;background:none;box-shadow:none;color:var(--ledger-ink);color-scheme:light;position:relative;filter:drop-shadow(0 18px 23px #000b);font-family:"Almendra",Georgia,serif}
+#auth-modal .auth-panel::before,#auth-modal .auth-panel::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;clip-path:polygon(1.5% 1.4%,8% .6%,13% 1.1%,20% .3%,28% 1%,35% .5%,45% 1.1%,54% .3%,63% .9%,71% .4%,82% 1.2%,91% .3%,98% 1.6%,99% 6%,98.2% 11%,99.4% 17%,98.8% 24%,99.7% 31%,98.3% 38%,99.2% 46%,98.5% 55%,99.5% 62%,98.5% 70%,99.4% 79%,98.1% 88%,99% 94%,97% 98.5%,89% 99.2%,82% 98.7%,73% 99.6%,64% 98.9%,55% 99.5%,46% 98.8%,36% 99.6%,26% 98.8%,16% 99.4%,8% 98.7%,2% 99%,.6% 94%,1.4% 87%,.4% 79%,1.1% 71%,.3% 62%,1.5% 54%,.6% 45%,1.4% 36%,.3% 28%,1.5% 20%,.5% 12%)}
+#auth-modal .auth-panel::before{background-color:#bc9261;background-image:radial-gradient(ellipse at 48% 40%,rgba(241,213,166,.39),rgba(219,182,127,.18) 60%,rgba(52,25,8,.64) 100%),linear-gradient(98deg,rgba(67,28,7,.22),transparent 13%,transparent 86%,rgba(48,20,6,.32)),var(--ledger-photo);background-size:100% 100%,100% 100%,200% 176.744%;background-position:center,center,right bottom;background-repeat:no-repeat;box-shadow:inset 0 0 16px 3px #44260f,inset 0 0 55px #6c411c99}
+#auth-modal .auth-panel::after{opacity:.21;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.68' numOctaves='4' stitchTiles='stitch' seed='18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+#auth-modal .close{z-index:2;right:12px;top:9px;color:#53311c;background:transparent;min-width:44px;min-height:44px;font:29px/1 Georgia,serif}
+#auth-modal .ledger-masthead{text-align:center}
+#auth-modal .ledger-crest{display:block;width:58px;height:58px;object-fit:contain;margin:0 auto 1px;filter:grayscale(1) contrast(1.3) brightness(.68);mix-blend-mode:multiply;opacity:.83}
+#auth-modal .auth-kicker{font:clamp(31px,8.2vw,49px)/1.05 "Pirata One","Almendra SC",Georgia,serif;letter-spacing:.095em;color:#332014;margin:0 0 4px;text-transform:uppercase;text-shadow:.5px .5px #4b2f1b44}
+#auth-modal .ledger-motto{font:italic clamp(13px,3.6vw,18px)/1.35 "Almendra",Georgia,serif;margin:4px 0 12px;color:#3e2817}
+#auth-modal .ledger-engraving{width:100%;aspect-ratio:280/99;background:var(--ledger-photo) left top/100% 230.303% no-repeat;margin:3px auto 10px;mix-blend-mode:multiply;mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 90%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 90%,transparent 100%);opacity:.95}
+#auth-modal .auth-title,#auth-modal .ledger-heading{font:normal clamp(27px,6.9vw,40px)/1.09 "Almendra",Georgia,serif;color:#302014;text-align:center;margin:4px -6px 8px;letter-spacing:-.025em}
+#auth-modal .ledger-invitation{text-align:center;font:italic clamp(14px,3.8vw,18px)/1.35 "Almendra",Georgia,serif;margin:0;color:#3d2514}
+#auth-modal .ledger-divider{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px auto 8px;width:85%;color:#5a351d}
+#auth-modal .ledger-divider:before,#auth-modal .ledger-divider:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#5e3925,transparent)}
+#auth-modal .ledger-divider img{width:28px;height:28px;object-fit:contain;filter:grayscale(1) sepia(.7) brightness(.66) contrast(1.3);mix-blend-mode:multiply}
+#auth-modal .auth-panel:has(#auth-form:not([hidden])) #auth-title{position:absolute;width:1px;height:1px;padding:0;margin:-1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+#auth-modal .auth-panel:not(:has(#auth-form:not([hidden]))) :is(.ledger-heading,.ledger-invitation){display:none}
+#auth-modal .auth-panel:not(:has(#auth-form:not([hidden]))) .ledger-engraving{max-width:270px}
+#auth-modal .tabs{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;border:0;margin:0 0 9px}
+#auth-modal .tab{font:italic 13px/1.3 "Almendra",Georgia,serif;letter-spacing:0;text-transform:none;color:#5a3c25;padding:8px 4px;min-height:36px;border-bottom:1px solid transparent}
+#auth-modal .tab[aria-selected="true"]{color:#362014;border-bottom-color:#6c4327}
+#auth-modal .tabs:has(#create-tab[hidden]){display:none}
+#auth-modal .field{gap:4px;margin:11px 0}
+#auth-modal .field label,#auth-modal #recovery-panel label,#auth-modal #admission label{color:#352013;font:italic 17px/1.3 "Almendra",Georgia,serif;letter-spacing:0;text-transform:none}
+#auth-modal .ledger-field-hint{font-size:12px;color:#65492e}
+#auth-modal .field input,#auth-modal #recovery-panel input,#auth-modal #admission input{display:block;width:100%;min-height:44px;padding:8px 10px;font:16px/1.3 "Almendra",Georgia,serif;border:1px solid #58371f99;border-radius:1px;background:rgba(245,221,176,.15);color:#29180e;box-shadow:inset 0 1px 4px #4b2b1520;caret-color:#38210e}
+#auth-modal input:focus{outline:2px solid #603721;outline-offset:2px;background:rgba(253,231,192,.30)}
+#auth-modal input:-webkit-autofill{-webkit-text-fill-color:#29180e;-webkit-box-shadow:0 0 0 100px #c9a575 inset}
+#auth-modal #forgot-password,#auth-modal #resend-verification{border:0;background:none;color:#432a17;font:italic 13px/1.3 "Almendra",Georgia,serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:7px 2px;min-height:36px}
+#auth-modal #forgot-password{display:block;margin:-3px 0 0 auto}
+#auth-modal #resend-verification{display:block;margin:0 auto;text-align:center;font-size:12px}
+#auth-modal #submit-auth{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;margin:3px auto 5px;padding:0 0 5px;border:0;background:none;color:#342014;font-size:0;letter-spacing:0;text-transform:none;cursor:pointer;min-height:124px}
+#auth-modal #submit-auth::before{content:"";display:block;width:112px;aspect-ratio:140/129;background:var(--ledger-photo) left bottom/200% 176.744% no-repeat;clip-path:polygon(35% 5%,48% 1%,65% 6%,80% 13%,90% 27%,95% 44%,96% 58%,90% 73%,79% 87%,62% 96%,47% 97%,28% 92%,12% 80%,6% 66%,3% 48%,8% 28%,19% 15%);filter:drop-shadow(2px 3px 2px #2f1709);transition:transform .18s,filter .18s}
+#auth-modal #submit-auth::after{content:"BREAK THE SEAL";display:block;color:#3d2313;font:12px/1.4 "Almendra SC",Georgia,serif;letter-spacing:.24em;margin-top:8px}
+#auth-modal #submit-auth:not(:disabled):hover::before{transform:scale(1.035);filter:brightness(1.13) drop-shadow(2px 3px 2px #2f1709)}
+#auth-modal #submit-auth:not(:disabled):active::before{transform:scale(.94) rotate(-2deg)}
+#auth-modal #submit-auth:disabled{opacity:.68;cursor:wait}
+#auth-modal #submit-auth:disabled::before{animation:ledger-seal-press .48s ease both}
+@keyframes ledger-seal-press{0%,100%{transform:rotate(0)}24%{transform:rotate(-3deg) scale(.96)}54%{transform:rotate(2deg) scale(1.02)}}
+#auth-modal .fineprint,#auth-modal .form-message,#auth-modal #recovery-status,#auth-modal #admission-status{font:13px/1.45 "Almendra",Georgia,serif;color:#432a17;text-align:center;overflow-wrap:anywhere;margin:5px 0}
+#auth-modal .form-message:empty{display:none}
+#auth-modal .form-message:not(:empty){background:#ead1a466;padding:7px;border:1px solid #68401d44}
+#auth-modal #registration-note{font-style:italic;margin:9px 0 0}
+#auth-modal :is(#invitation-letter,#account-view,#recovery-panel,#admission){color:#352013;font:16px/1.4 "Almendra",Georgia,serif}
+#auth-modal #invitation-letter{background:#b58c57aa!important;border-color:#664326!important}
+#auth-modal #invitation-letter p{color:#3c2413!important}
+#auth-modal .submit:not(#submit-auth){color:#f3d8b0;background:linear-gradient(#793527,#4a1a13);border:1px solid #6b3020;border-radius:2px;font:14px/1.3 "Almendra SC",Georgia,serif;letter-spacing:.08em;min-height:44px}
+#auth-modal button:focus-visible{outline:2px solid #492a15;outline-offset:3px}
+#auth-modal button:disabled{opacity:.65}
+@media(min-width:700px){#auth-modal{padding:24px}#auth-modal .auth-panel{padding-top:23px}}
+@media(max-width:375px){#auth-modal .auth-panel{padding-inline:24px}#auth-modal .auth-kicker{letter-spacing:.06em}#auth-modal .ledger-motto{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#auth-modal #submit-auth::before{transition:none}#auth-modal #submit-auth:disabled::before{animation:none}}
