@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <!-- CSP inline script hash must be regenerated whenever the main script changes. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'sha256-/K2bGVDIhsDXoVHzLO1vRNhz/khSybyBNisP52VsyuQ=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2 https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.umd.min.js https://skullnrum.github.io/assets/hidden-passage.js https://skullnrum.github.io/assets/restricted-archive.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ivemrhhnlkabqnocreho.supabase.co; media-src 'self' blob: data: https://ivemrhhnlkabqnocreho.supabase.co; connect-src 'self' https://ivemrhhnlkabqnocreho.supabase.co wss://ivemrhhnlkabqnocreho.supabase.co https://*.livekit.cloud wss://*.livekit.cloud https://*.livekit.io wss://*.livekit.io https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.e2ee.worker.js; worker-src blob:; frame-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'sha256-/K2bGVDIhsDXoVHzLO1vRNhz/khSybyBNisP52VsyuQ=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2 https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.umd.min.js https://skullnrum.github.io/assets/hidden-passage.js https://skullnrum.github.io/assets/restricted-archive.js https://skullnrum.github.io/assets/public-shore.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ivemrhhnlkabqnocreho.supabase.co; media-src 'self' blob: data: https://ivemrhhnlkabqnocreho.supabase.co; connect-src 'self' https://ivemrhhnlkabqnocreho.supabase.co wss://ivemrhhnlkabqnocreho.supabase.co https://*.livekit.cloud wss://*.livekit.cloud https://*.livekit.io wss://*.livekit.io https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.e2ee.worker.js; worker-src blob:; frame-src 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="SKULLNRUM INC.">
+<meta name="description" content="SKULLNRUM — official artist website. Music, artwork and The Crew. When you die all that’s left is bones.">
 <meta property="og:title" content="SKULLNRUM">
-<meta property="og:description" content="SKULLNRUM INC.">
+<meta property="og:description" content="The official world of SKULLNRUM. Music, artwork and The Crew.">
 <meta property="og:type" content="website">
-<title>SKULLNRUM</title>
+<title>SKULLNRUM — Official Artist Website</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400&family=Almendra+SC&family=New+Rocker&family=Pirata+One&display=swap" rel="stylesheet">
@@ -1399,12 +1399,38 @@ body.tx-scroll-lock{position:fixed;inset:0;width:100%;margin:0}
 #crew-home .personal-sigil-owner img{width:52px;height:52px;object-fit:contain}
 #crew-home #personal-sigil-status{color:#a99b88;font-size:13px}
 </style>
-<link rel="stylesheet" href="assets/captains-ledger.css?v=1">
+<link rel="stylesheet" href="assets/captains-ledger.css?v=2">
+<link rel="stylesheet" href="assets/public-shore.css?v=1">
 </head>
 <body><dialog id="insignia-detail-dialog" aria-labelledby="insignia-detail-name"><div id="insignia-detail-art-wrap"><img id="insignia-detail-art" alt="" draggable="false"></div><h2 id="insignia-detail-name"></h2><p id="insignia-detail-earned"></p><button id="insignia-detail-close" type="button" autofocus>Close</button></dialog><dialog id="mfa-dialog"><h2 id="mfa-title">Two-factor authentication</h2><p id="mfa-info"></p><img id="mfa-qr" alt="Authenticator setup QR code" hidden><p id="mfa-secret" hidden></p><label id="mfa-label" hidden>Six-digit code <input id="mfa-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label><button id="mfa-action" type="button">Set up authenticator</button><button id="mfa-close" type="button">Close</button><p id="mfa-status" role="status"></p></dialog>
 <main>
-<section class="departure" id="departure" aria-label="The Departure and the bottle">
+<div id="public-shore">
+ <header class="shore-header">
+  <a class="shore-wordmark" href="#public-shore" aria-label="SKULLNRUM home">SKULLNRUM</a>
+  <nav class="shore-nav" aria-label="Public navigation">
+   <a href="#public-music">Music</a><a href="#public-art">Artwork</a><a href="#public-about">About</a>
+   <button type="button" class="shore-access" data-shore-entry>Enter the Crew</button>
+  </nav>
+ </header>
+ <section class="shore-hero" aria-labelledby="shore-title">
+  <div class="shore-hero-art"><img src="assets/bird-skull.png" alt="Original SKULLNRUM bird and skull artwork" fetchpriority="high"></div>
+  <div class="shore-hero-copy"><p class="shore-eyebrow">THE OFFICIAL WORLD OF</p><h1 id="shore-title">SKULLNRUM</h1><p class="shore-motto">When you die all that’s left is bones.</p>
+  <div class="shore-hero-actions"><a href="#public-music" class="shore-primary">Music &amp; art <span aria-hidden="true">↘</span></a><button type="button" class="shore-secondary" data-shore-entry>Enter the Crew <span aria-hidden="true">→</span></button></div></div>
+  <a class="shore-scroll" href="#public-music" aria-label="Explore the website">↓</a>
+ </section>
+ <section class="shore-section" id="public-music">
+  <p class="shore-eyebrow">I. — SOUND</p><h2>Music</h2><p class="shore-lead">The recordings of SKULLNRUM.</p>
+  <div class="shore-release"><img src="assets/founders-sun.svg" alt="" loading="lazy"><div><p class="shore-eyebrow">PUBLIC RECORDINGS</p><h3>Music &amp; releases</h3><p>Official listening links and release announcements will appear here.</p></div></div>
+ </section>
+ <section class="shore-section" id="public-art"><p class="shore-eyebrow">II. — IMAGE</p><h2>Artwork</h2><p class="shore-lead">Symbols from the world of SKULLNRUM.</p>
+ <div class="shore-art-grid"><figure><div class="shore-art-image"><img src="assets/bird-skull.png" alt="SKULLNRUM bird and skull" loading="lazy"></div><figcaption>The Departure</figcaption></figure><figure><div class="shore-art-image shore-sun"><img src="assets/founders-sun.svg" alt="The original SKULLNRUM Sun insignia" loading="lazy"></div><figcaption>The Sun</figcaption></figure></div>
+ <button class="shore-text-button" id="shore-voyage-open" type="button" aria-expanded="false" aria-controls="departure">Experience The Departure <span aria-hidden="true">→</span></button></section>
+ <section class="shore-section shore-about" id="public-about"><p class="shore-eyebrow">III. — THE ARTIST</p><h2>SKULLNRUM</h2><p class="shore-lead">Music. Artwork. A world of its own.</p><p>Explore the public work of SKULLNRUM, or enter The Crew, a private world of correspondence, hidden passages and unreleased recordings.</p><button type="button" class="shore-secondary" data-shore-entry>Become a pirate <span aria-hidden="true">→</span></button></section>
+ <footer class="shore-footer"><span>SKULLNRUM INC.</span><a href="https://www.instagram.com/zev.stieglitz/" rel="noopener noreferrer">Instagram ↗</a><button type="button" data-shore-entry>Member sign in</button></footer>
+</div>
+<section class="departure" id="departure" aria-label="The Departure and the bottle" hidden>
  <div class="departure-stage" id="departure-stage">
+  <button type="button" id="shore-voyage-close" class="shore-voyage-close">← Return to shore</button>
   <img class="mark" id="bird" src="assets/bird-skull.png" alt="A white bird carrying a skull against a black field">
   <div class="hint" id="hint" hidden></div>
   <img class="departure-presence" id="departure-presence" src="data:image/webp;base64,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" alt="" aria-hidden="true" draggable="false" width="160" height="280">
@@ -1426,7 +1452,7 @@ body.tx-scroll-lock{position:fixed;inset:0;width:100%;margin:0}
    <img class="ledger-crest" src="assets/bird-skull.png" alt="" width="64" height="64">
    <p class="auth-kicker">SKULLNRUM</p>
    <p class="ledger-motto">When you die all that’s left is bones</p>
-   <div class="ledger-engraving" role="img" aria-label="Antique ink engraving of a sailing ship at sea"></div>
+   <img class="ledger-engraving" src="assets/ledger-ship.jpg" alt="Antique ink engraving of a sailing ship at sea" width="480" height="186">
   </header>
   <h2 class="auth-title" id="auth-title">Come aboard.</h2>
   <h2 class="ledger-heading">The Captain’s Ledger</h2>
@@ -2406,5 +2432,6 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
 </script>
 <script defer src="assets/hidden-passage.js"></script>
 <script defer src="assets/restricted-archive.js"></script>
+<script defer src="assets/public-shore.js"></script>
 </body>
 </html>

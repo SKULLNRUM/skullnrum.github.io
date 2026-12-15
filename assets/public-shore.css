@@ -1,0 +1,49 @@
+/* Public artist site. Everything remains inside the original public <main>,
+   which the existing authenticated flow hides. No Crew content is exposed. */
+#public-shore{--shore-ink:#e8e2d6;--shore-dim:#9e9689;--shore-accent:#b49a71;background:#050505;color:var(--shore-ink);font-family:"Almendra",Georgia,serif;overflow:hidden}
+#public-shore a{color:inherit;text-decoration:none}
+#public-shore button{font:inherit;color:inherit;cursor:pointer}
+#public-shore :is(a,button):focus-visible,.shore-voyage-close:focus-visible{outline:2px solid #c8a978;outline-offset:5px}
+#public-shore .shore-header{width:min(100%,1260px);margin:auto;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,5vw,60px);gap:16px;border-bottom:1px solid #1d1a16}
+#public-shore .shore-wordmark{font:23px/1 "Pirata One",Georgia,serif;letter-spacing:.14em}
+#public-shore .shore-nav{display:flex;align-items:center;gap:clamp(14px,3vw,34px);font:12px Arial,sans-serif;letter-spacing:.04em;color:#b4ada0}
+#public-shore .shore-nav a:hover,#public-shore .shore-footer a:hover{color:#fff}
+#public-shore .shore-access{border:1px solid #66533b;background:transparent;color:#e1d4bf;padding:12px 15px;font:11px Arial,sans-serif;letter-spacing:.07em;white-space:nowrap}
+#public-shore .shore-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);align-items:center;max-width:1260px;min-height:min(740px,86svh);margin:auto;padding:48px clamp(24px,6vw,76px) 88px;gap:clamp(15px,3vw,55px)}
+#public-shore .shore-hero-art{display:grid;place-items:center;min-width:0;position:relative}
+#public-shore .shore-hero-art img{display:block;width:100%;max-width:520px;height:auto;object-fit:contain;mix-blend-mode:screen}
+#public-shore .shore-hero-copy{min-width:0}
+#public-shore .shore-eyebrow{font:10px/1.6 Arial,sans-serif;letter-spacing:.2em;color:var(--shore-accent);margin:0 0 14px;text-transform:uppercase}
+#public-shore .shore-hero h1{font:clamp(42px,6.7vw,105px)/.98 "Pirata One",Georgia,serif;letter-spacing:.02em;margin:0;overflow-wrap:normal}
+#public-shore .shore-motto{font:italic clamp(17px,2vw,23px)/1.45 "Almendra",Georgia,serif;color:#b2a99a;margin:19px 0 27px}
+#public-shore .shore-hero-actions{display:flex;gap:11px;flex-wrap:wrap}
+#public-shore :is(.shore-primary,.shore-secondary){display:inline-flex;align-items:center;justify-content:space-between;gap:22px;min-height:48px;padding:12px 18px;border:1px solid #6b573c;font:12px/1.3 Arial,sans-serif;letter-spacing:.04em}
+#public-shore .shore-primary{background:#e2d7c4;color:#211a13;border-color:#e2d7c4}
+#public-shore .shore-secondary{background:transparent;color:#dfd2bb}
+#public-shore :is(.shore-primary,.shore-secondary,.shore-access):hover{filter:brightness(1.22)}
+#public-shore .shore-scroll{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);color:#8c7960;font-size:25px;min-width:44px;min-height:44px;display:grid;place-items:center}
+#public-shore .shore-section{max-width:1080px;margin:auto;border-top:1px solid #29231d;padding:clamp(40px,7vw,80px) clamp(24px,6vw,72px);scroll-margin-top:16px}
+#public-shore .shore-section h2{font:normal clamp(39px,6vw,66px)/1.05 "Pirata One",Georgia,serif;letter-spacing:.02em;margin:0 0 8px}
+#public-shore .shore-lead{font:italic clamp(17px,2.6vw,23px)/1.5 "Almendra",Georgia,serif;color:var(--shore-dim);margin:8px 0 28px}
+#public-shore .shore-release{display:flex;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid #24201a}
+#public-shore .shore-release img{width:clamp(65px,15vw,120px);height:auto;object-fit:contain}
+#public-shore .shore-release h3{font:normal 25px/1.2 "Almendra",Georgia,serif;margin:4px 0 9px}
+#public-shore .shore-release .shore-eyebrow{margin:0}
+#public-shore .shore-release p:last-child,#public-shore .shore-about>p:not(.shore-eyebrow):not(.shore-lead){color:#aaa093;font:16px/1.65 "Almendra",Georgia,serif;margin:0;max-width:570px}
+#public-shore .shore-art-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}
+#public-shore .shore-art-grid figure{margin:0;min-width:0}
+#public-shore .shore-art-image{height:auto;aspect-ratio:1.23;display:grid;place-items:center;border:1px solid #26201a;background:#080706}
+#public-shore .shore-art-image img{width:86%;height:86%;object-fit:contain;mix-blend-mode:screen}
+#public-shore .shore-sun img{width:64%;height:64%}
+#public-shore figcaption{font:italic 17px "Almendra",Georgia,serif;color:#a69a85;margin:9px 0}
+#public-shore .shore-text-button{border:0;border-bottom:1px solid #776143;background:none;color:#c7b18d;padding:12px 0;font:15px "Almendra",Georgia,serif}
+#public-shore .shore-about .shore-secondary{margin-top:23px}
+#public-shore .shore-footer{border-top:1px solid #211d17;padding:25px clamp(24px,6vw,72px);max-width:1080px;margin:auto;display:flex;gap:20px;align-items:center;flex-wrap:wrap;color:#92897a;font:11px Arial,sans-serif;letter-spacing:.04em}
+#public-shore .shore-footer span{margin-right:auto}
+#public-shore .shore-footer button{border:0;background:none;color:#a79a86;font:11px Arial,sans-serif;padding:8px 0}
+.shore-voyage-close{position:absolute;z-index:4;top:calc(14px + env(safe-area-inset-top));left:16px;border:1px solid #3e3427;background:#080808d9;color:#bca98c;font:12px Arial,sans-serif;min-height:44px;padding:10px 14px;cursor:pointer}
+@media(max-width:720px){#public-shore .shore-header{padding:15px 18px;flex-wrap:wrap;gap:13px}#public-shore .shore-wordmark{font-size:22px}#public-shore .shore-nav{flex:1 0 100%;justify-content:space-between;gap:10px;font-size:11px}#public-shore .shore-access{padding:10px 11px}#public-shore .shore-hero{min-height:0;display:flex;flex-direction:column;padding:22px 25px 66px;gap:10px;text-align:center}#public-shore .shore-hero-art{width:min(83vw,340px);min-height:160px}#public-shore .shore-hero-art img{max-height:36svh;width:100%;height:auto}#public-shore .shore-hero h1{font-size:clamp(46px,11.4vw,82px)}#public-shore .shore-hero .shore-eyebrow{margin-bottom:10px}#public-shore .shore-motto{margin:12px 0 24px}#public-shore .shore-hero-actions{justify-content:center;gap:9px}#public-shore :is(.shore-primary,.shore-secondary){gap:12px;padding-inline:13px}#public-shore .shore-art-grid{gap:11px}#public-shore .shore-section{padding-block:42px}#public-shore .shore-release{gap:15px}}
+@media(max-width:350px){#public-shore .shore-nav{flex-wrap:wrap}#public-shore .shore-hero h1{font-size:42px}}
+@media(prefers-reduced-motion:reduce){#public-shore *{scroll-behavior:auto}}
+
+#public-shore .shore-hero-art img{max-width:450px}
