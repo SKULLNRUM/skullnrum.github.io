@@ -1,0 +1,46 @@
+name: Public browser smoke test
+on:
+  push:
+    branches:
+      - security-integrity-audit
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Install pinned browser testing package
+        run: npm install --prefix "$RUNNER_TEMP/skull-smoke" --no-audit --no-fund playwright@1.57.0
+      - name: Check public landing and sign-in interface
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/skull-smoke"
+          cat > check.cjs <<'JS'
+          const {chromium, devices} = require('playwright');
+          const assert = require('node:assert/strict');
+          (async()=>{
+            const browser = await chromium.launch({channel:'chrome',headless:true});
+            try {
+              for (const [name,options] of [['desktop',{viewport:{width:1440,height:900}}],['mobile-emulation',devices['iPhone 13']]]) {
+                const context=await browser.newContext(options);
+                const page=await context.newPage();
+                const errors=[];
+                page.on('pageerror',e=>errors.push(e.message));
+                page.on('console',msg=>{if(msg.type()==='error'&&/integrity|Content Security Policy/i.test(msg.text()))errors.push(msg.text());});
+                const response=await page.goto('https://skullnrum.github.io/',{waitUntil:'domcontentloaded',timeout:30000});
+                assert.equal(response.status(),200);
+                await page.waitForFunction(()=>typeof window.supabase?.createClient==='function',{},{timeout:15000});
+                assert.equal(await page.locator('script[src*="supabase-js@2.119.2"]').getAttribute('integrity'),'sha256-jBhszVYzQjHJEys/KZr/bUzq0hZatcDP6BqBLP96TvQ=');
+                await page.locator('#open-auth').evaluate(el=>el.click());
+                await page.waitForFunction(()=>document.getElementById('auth-modal').classList.contains('open'),{},{timeout:10000});
+                await page.locator('#email').waitFor({state:'visible',timeout:10000});
+                assert.deepEqual(errors,[]);
+                console.log(name+' PASS: public page, integrity-pinned SDK, sign-in interface, no uncaught script or integrity errors');
+                await context.close();
+              }
+            } finally {await browser.close();}
+          })().catch(err=>{console.error(err);process.exit(1)});
+          JS
+          node check.cjs
