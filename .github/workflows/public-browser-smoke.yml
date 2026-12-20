@@ -12,35 +12,41 @@ jobs:
     steps:
       - name: Install pinned browser testing package
         run: npm install --prefix "$RUNNER_TEMP/skull-smoke" --no-audit --no-fund playwright@1.57.0
-      - name: Check public landing and sign-in interface
+      - name: Verify homepage, Crew fade and back navigation
         shell: bash
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/skull-smoke"
           cat > check.cjs <<'JS'
-          const {chromium, devices} = require('playwright');
-          const assert = require('node:assert/strict');
+          const {chromium,devices}=require('playwright');
+          const assert=require('node:assert/strict');
           (async()=>{
-            const browser = await chromium.launch({channel:'chrome',headless:true});
+            const browser=await chromium.launch({channel:'chrome',headless:true});
             try {
-              for (const [name,options] of [['desktop',{viewport:{width:1440,height:900}}],['mobile-emulation',devices['iPhone 13']]]) {
+              for(const [name,options] of [['desktop',{viewport:{width:1440,height:900}}],['mobile-emulation',devices['iPhone 13']]]){
                 const context=await browser.newContext(options);
                 const page=await context.newPage();
                 const errors=[];
                 page.on('pageerror',e=>errors.push(e.message));
-                page.on('console',msg=>{if(msg.type()==='error'&&/integrity|Content Security Policy/i.test(msg.text()))errors.push(msg.text());});
-                const response=await page.goto('https://skullnrum.github.io/',{waitUntil:'domcontentloaded',timeout:30000});
-                assert.equal(response.status(),200);
-                await page.waitForFunction(()=>typeof window.supabase?.createClient==='function',{},{timeout:15000});
-                assert.equal(await page.locator('script[src*="supabase-js@2.119.2"]').getAttribute('integrity'),'sha256-jBhszVYzQjHJEys/KZr/bUzq0hZatcDP6BqBLP96TvQ=');
-                await page.locator('#open-auth').evaluate(el=>el.click());
-                await page.waitForFunction(()=>document.getElementById('auth-modal').classList.contains('open'),{},{timeout:10000});
-                await page.locator('#email').waitFor({state:'visible',timeout:10000});
+                page.on('console',m=>{if(m.type()==='error'&&/integrity|Content Security Policy/i.test(m.text()))errors.push(m.text())});
+                const base='https://skullnrum.github.io';
+                await page.goto(base+'/#crew',{waitUntil:'domcontentloaded'});
+                await page.locator('#crew .crew-copy>.action').evaluate(e=>e.click());
+                await page.locator('#crew-passage-veil.passage-active').waitFor({state:'attached',timeout:3000});
+                await page.waitForURL('**/crew.html?crew=1');
+                await page.locator('#auth-modal.open').waitFor({state:'visible',timeout:15000});
+                assert.equal(await page.locator('#public-shore').count(),0);
+                assert.equal(await page.locator('body > main').isVisible(),false);
+                assert.equal(await page.locator('#crew-home').isVisible(),false);
+                await page.locator('#close-auth').click();
+                await page.waitForURL(base+'/#crew');
+                await page.locator('#crew-passage-veil').waitFor({state:'attached'});
+                assert.equal(await page.locator('#public-shore').count(),0);
                 assert.deepEqual(errors,[]);
-                console.log(name+' PASS: public page, integrity-pinned SDK, sign-in interface, no uncaught script or integrity errors');
+                console.log(name+' PASS: fade, Crew authentication gate, back to new homepage, no legacy layout');
                 await context.close();
               }
-            } finally {await browser.close();}
-          })().catch(err=>{console.error(err);process.exit(1)});
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)});
           JS
           node check.cjs
