@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <!-- CSP inline script hash must be regenerated whenever the main script changes. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src https://challenges.cloudflare.com 'sha256-66TSpjpRap7BWfK9yzGFh8dzZkzgBK4RhZTeqV2qRy8=' 'sha256-ohnXFYdjEOtd4bMC3UgJQ6IGtB9V2YcnxUKBGWcJJMc=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2 https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.umd.min.js https://skullnrum.github.io/assets/hidden-passage.js https://skullnrum.pirateking1702.workers.dev/assets/hidden-passage.js https://skullnrum.github.io/assets/restricted-archive.js https://skullnrum.pirateking1702.workers.dev/assets/restricted-archive.js https://skullnrum.github.io/assets/public-shore.js https://skullnrum.pirateking1702.workers.dev/assets/public-shore.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ivemrhhnlkabqnocreho.supabase.co; media-src 'self' blob: data: https://ivemrhhnlkabqnocreho.supabase.co; connect-src 'self' https://ivemrhhnlkabqnocreho.supabase.co wss://ivemrhhnlkabqnocreho.supabase.co https://*.livekit.cloud wss://*.livekit.cloud https://*.livekit.io wss://*.livekit.io https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.e2ee.worker.js; worker-src blob:; frame-src https://challenges.cloudflare.com; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src https://challenges.cloudflare.com 'sha256-RQKvA5jQJnBxin2Uv1jy9AMpYLScv+jLX9roqac8BTE=' 'sha256-ohnXFYdjEOtd4bMC3UgJQ6IGtB9V2YcnxUKBGWcJJMc=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2 https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.umd.min.js https://skullnrum.github.io/assets/hidden-passage.js https://skullnrum.pirateking1702.workers.dev/assets/hidden-passage.js https://skullnrum.github.io/assets/restricted-archive.js https://skullnrum.pirateking1702.workers.dev/assets/restricted-archive.js https://skullnrum.github.io/assets/public-shore.js https://skullnrum.pirateking1702.workers.dev/assets/public-shore.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ivemrhhnlkabqnocreho.supabase.co; media-src 'self' blob: data: https://ivemrhhnlkabqnocreho.supabase.co; connect-src 'self' https://ivemrhhnlkabqnocreho.supabase.co wss://ivemrhhnlkabqnocreho.supabase.co https://*.livekit.cloud wss://*.livekit.cloud https://*.livekit.io wss://*.livekit.io https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.e2ee.worker.js; worker-src blob:; frame-src https://challenges.cloudflare.com; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="SKULLNRUM — official artist website. Music, artwork and The Crew. When you die all that’s left is bones.">
@@ -1436,6 +1436,15 @@ body.tx-scroll-lock{position:fixed;inset:0;width:100%;margin:0}
 @media(hover:hover){#crew-home #hidden-passage:hover .passage-hint{color:#f1dfbc}}
 @media(max-height:620px){#crew-home #relic-player:not([hidden]){padding-bottom:12px}#crew-home #hidden-passage{grid-column:1/-1;justify-self:center;margin:4px auto 12px}}
 @media(prefers-reduced-motion:reduce){#crew-home #hidden-passage img{animation:none}}
+</style><style id="crew-ritual-loader">
+.ritual-wait{width:62px;height:62px;position:relative;display:block;flex:0 0 62px;margin:5px auto;pointer-events:none;color:#d3c3a8}
+.ritual-wait .ritual-skull{position:absolute;left:50%;top:50%;width:9px;height:10px;transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-24px) rotate(calc(-1 * var(--angle)));opacity:.23;animation:ritualSkull .88s var(--delay) both}
+.ritual-wait .ritual-bottle{position:absolute;width:16px;height:28px;object-fit:contain;left:50%;top:50%;transform:translate(-50%,-50%);opacity:0;animation:ritualBottle .28s .88s both;filter:drop-shadow(0 0 5px #8d303b66)}
+@keyframes ritualSkull{0%{opacity:.23}25%{opacity:1;filter:drop-shadow(0 0 3px #a82c3b)}100%{opacity:.76}}
+@keyframes ritualBottle{from{opacity:0;transform:translate(-50%,-40%)}to{opacity:1;transform:translate(-50%,-50%)}}
+.ritual-wait.ritual-long .ritual-skull{animation:ritualOrbit 1.3s var(--delay) infinite}
+@keyframes ritualOrbit{0%,100%{opacity:.42}25%{opacity:1;filter:drop-shadow(0 0 3px #a82c3b88)}}
+@media(prefers-reduced-motion:reduce){.ritual-wait .ritual-skull,.ritual-wait.ritual-long .ritual-skull,.ritual-wait .ritual-bottle{animation:none;opacity:.8;transform:none}.ritual-wait .ritual-skull{transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-24px) rotate(calc(-1 * var(--angle)))}.ritual-wait .ritual-bottle{transform:translate(-50%,-50%)}}
 </style></head>
 <body><dialog id="insignia-detail-dialog" aria-labelledby="insignia-detail-name"><div id="insignia-detail-art-wrap"><img id="insignia-detail-art" alt="" draggable="false"></div><h2 id="insignia-detail-name"></h2><p id="insignia-detail-earned"></p><button id="insignia-detail-close" type="button" autofocus>Close</button></dialog><dialog id="mfa-dialog"><h2 id="mfa-title">Two-factor authentication</h2><p id="mfa-info"></p><img id="mfa-qr" alt="Authenticator setup QR code" hidden><p id="mfa-secret" hidden></p><label id="mfa-label" hidden>Six-digit code <input id="mfa-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label><button id="mfa-action" type="button">Set up authenticator</button><button id="mfa-close" type="button">Close</button><p id="mfa-status" role="status"></p></dialog>
 <main>
@@ -1490,6 +1499,30 @@ body.tx-scroll-lock{position:fixed;inset:0;width:100%;margin:0}
 <div id="restricted-eclipse" hidden aria-hidden="true"><div class="eclipse-glyph"><img src="assets/restricted-eclipse.webp" alt="" width="320" height="320" draggable="false" loading="eager" decoding="async"></div></div>
 <script>
 (() => {
+
+// A delayed visual indicator for real, foreground asynchronous operations only.
+// Never holds navigation or a completed request for the sake of animation.
+const ritualPending=new Map();
+function ritualBegin(anchor){
+ if(!anchor)return()=>{};
+ let state=ritualPending.get(anchor);
+ if(!state){
+  state={count:0,node:null,timer:0,loop:0};ritualPending.set(anchor,state);
+  state.timer=setTimeout(()=>{
+   if(!anchor.isConnected||!anchor.parentElement?.getClientRects().length||anchor.closest('[hidden]'))return;
+   const box=document.createElement('span');box.className='ritual-wait';box.setAttribute('aria-hidden','true');
+   const ns='http://www.w3.org/2000/svg';
+   for(let i=0;i<8;i++){
+    const skull=document.createElementNS(ns,'svg');skull.setAttribute('viewBox','0 0 16 18');skull.setAttribute('class','ritual-skull');skull.style.setProperty('--angle',i*45+'deg');skull.style.setProperty('--delay',i*.105+'s');
+    const shape=document.createElementNS(ns,'path');shape.setAttribute('fill','currentColor');shape.setAttribute('fill-rule','evenodd');shape.setAttribute('d','M8 1C3.8 1 1 4 1 8c0 3 1.6 4.5 3 5v3h2v-2h1v3h2v-3h1v2h2v-3c1.4-.5 3-2 3-5 0-4-2.8-7-7-7ZM3.5 8a2 2 0 1 0 4 0 2 2 0 0 0-4 0Zm5 0a2 2 0 1 0 4 0 2 2 0 0 0-4 0ZM8 10.4l-1 2h2Z');skull.append(shape);box.append(skull);
+   }
+   const bottle=document.createElement('img');bottle.className='ritual-bottle';bottle.src='assets/rum-bottle.svg';bottle.alt='';bottle.draggable=false;box.append(bottle);anchor.after(box);state.node=box;
+   state.loop=setTimeout(()=>box.classList.add('ritual-long'),1600);
+  },220);
+ }
+ state.count++;let ended=false;
+ return()=>{if(ended)return;ended=true;if(--state.count===0){clearTimeout(state.timer);clearTimeout(state.loop);state.node?.remove();ritualPending.delete(anchor);}};
+}
  const departure=document.getElementById('departure');
  const stage=document.getElementById('departure-stage');
  const bird=document.getElementById('bird');
@@ -2187,6 +2220,10 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
  let feedLimit=30,feedVersion=0;
  let profileFeedVersion=0,profileAuthor=null,profileLimit=30;const profilePostList=document.getElementById('profile-post-list'),profilePostStatus=document.getElementById('profile-post-status'),profileMore=document.getElementById('profile-more');profileMore.onclick=()=>{profileLimit+=30;loadProfilePosts();};function loadProfilePosts(){return loadFeed(profileAuthor);}
  async function loadFeed(authorId=null,targetId=null,targetComment=null,quiet=false){
+  const done=quiet||!currentProfile?()=>{}:ritualBegin(authorId?profilePostStatus:document.getElementById('feed-status'));
+  try{return await loadFeedWork(authorId,targetId,targetComment,quiet);}finally{done();}
+ }
+ async function loadFeedWork(authorId=null,targetId=null,targetComment=null,quiet=false){
   if(!currentProfile)return;
   const personal=!!authorId,version=personal?++profileFeedVersion:++feedVersion,feed=personal?profilePostList:document.getElementById('feed-list'),feedStatus=personal?profilePostStatus:document.getElementById('feed-status'),more=personal?profileMore:document.getElementById('more-posts'),limit=personal?profileLimit:feedLimit;
   if(!quiet)feedStatus.textContent='Listening…';
@@ -2272,6 +2309,10 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
  document.getElementById('forgot-password').onclick=async()=>{if(captchaPending)return;const email=document.getElementById('email');if(!email.value||!email.checkValidity()){message.textContent='Enter your email address first.';email.focus();return;}const b=document.getElementById('forgot-password');b.disabled=true;try{const {error}=await db.auth.resetPasswordForEmail(email.value.trim(),{redirectTo:location.origin+'/',captchaToken:await authCaptcha()});if(error)throw error;message.textContent='If this account exists, check your email for a recovery link.';}catch{message.textContent='Unable to complete security verification or send request. Try again.';}finally{b.disabled=false;}};
  document.getElementById('recovery-form').onsubmit=async e=>{e.preventDefault();const status=document.getElementById('recovery-status'),button=e.target.querySelector('button'),password=document.getElementById('new-password').value;if(!recoveryAuthorized){status.textContent='Open a fresh recovery email link.';return;}if(password!==document.getElementById('confirm-password').value){status.textContent='Passwords must match.';return;}button.disabled=true;try{const assurance=await db.auth.mfa.getAuthenticatorAssuranceLevel();if(assurance.error)throw assurance.error;if(assurance.data.nextLevel==='aal2'&&assurance.data.currentLevel!=='aal2'){await openMfa(true);status.textContent='Verify your authenticator, then submit again.';return;}const {error}=await db.auth.updateUser({password});if(error)throw error;await db.auth.signOut({scope:'global'});e.target.reset();recovering=false;recoveryAuthorized=false;location.replace(location.origin+'/');}catch(err){status.textContent=err?.message||'Password reset failed.';}finally{button.disabled=false;}};
  async function refreshAccount(){
+  const done=modal.classList.contains('open')?ritualBegin(message):()=>{};
+  try{return await refreshAccountWork();}finally{done();}
+ }
+ async function refreshAccountWork(){
   if(recovering){showRecovery();return;}
   if(!db){message.textContent='Connection unavailable. Please reload.';return;}
   const {data,error}=await db.auth.getUser();
@@ -2315,7 +2356,7 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
   e.preventDefault();
   if(captchaPending||submit.disabled)return;
   if(!db){message.textContent='Connection unavailable. Please reload.';return;}
-  submit.disabled=true;message.textContent='Signing in…';
+  submit.disabled=true;message.textContent='Signing in…';const finishRitual=ritualBegin(message);
   try{
    if(mode==='create'){
     if(!await registrationState()){message.textContent='Registration unavailable or invitation invalid.';return;}if(invitation){const check=await db.rpc('check_crew_invitation',{p_token:invitation,p_email:document.getElementById('email').value.trim()});if(check.error||check.data!==true){message.textContent='Invitation unavailable or email does not match.';return;}}
@@ -2330,7 +2371,7 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
    const {error}=await db.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value,options:{captchaToken:await authCaptcha()}});
    if(error){message.textContent=error.code==='email_not_confirmed'?'Verify your email first, or press Resend verification email.':'Unable to sign in. Check your credentials and try again.';return;}
    form.reset();message.textContent='';await refreshAccount();
-  }catch{message.textContent='Security verification or connection failed. Please try again.';}finally{submit.disabled=false;}
+  }catch{message.textContent='Security verification or connection failed. Please try again.';}finally{submit.disabled=false;finishRitual();}
  });
 
  // Artwork and recording manifest intentionally empty until the original assets and private audio are available.
@@ -2388,6 +2429,10 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
   relicGeneration++;relicStarting=false;relicAudio.pause();relicVideo.pause();relicAudio.removeAttribute('src');relicAudio.load();relicPlay.setAttribute('aria-label','Play');relicPreview();lockStatus.textContent=message;
  }
  async function refreshRelicUnlock(){
+  const done=!unlockUid&&!relicRoom.hidden&&!home.hidden&&!!currentProfile?ritualBegin(lockStatus):()=>{};
+  try{return await refreshRelicUnlockWork();}finally{done();}
+ }
+ async function refreshRelicUnlockWork(){
   lockRecording('Seeking thy discoveries…');
   const uid=currentProfile?.id,v=unlockVersion;
   const valid=()=>v===unlockVersion&&currentProfile?.id===uid&&!home.hidden&&!relicRoom.hidden;
