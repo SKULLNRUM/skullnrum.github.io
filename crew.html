@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <!-- CSP inline script hash must be regenerated whenever the main script changes. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src https://challenges.cloudflare.com 'sha256-66TSpjpRap7BWfK9yzGFh8dzZkzgBK4RhZTeqV2qRy8=' 'sha256-fD2x3Ga1mIv2i1+n4fR6UpJwOhXhqDAB7yhTQKQIwTU=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2 https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.umd.min.js https://skullnrum.github.io/assets/hidden-passage.js https://skullnrum.pirateking1702.workers.dev/assets/hidden-passage.js https://skullnrum.github.io/assets/restricted-archive.js https://skullnrum.pirateking1702.workers.dev/assets/restricted-archive.js https://skullnrum.github.io/assets/public-shore.js https://skullnrum.pirateking1702.workers.dev/assets/public-shore.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ivemrhhnlkabqnocreho.supabase.co; media-src 'self' blob: data: https://ivemrhhnlkabqnocreho.supabase.co; connect-src 'self' https://ivemrhhnlkabqnocreho.supabase.co wss://ivemrhhnlkabqnocreho.supabase.co https://*.livekit.cloud wss://*.livekit.cloud https://*.livekit.io wss://*.livekit.io https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.e2ee.worker.js; worker-src blob:; frame-src https://challenges.cloudflare.com; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src https://challenges.cloudflare.com 'sha256-66TSpjpRap7BWfK9yzGFh8dzZkzgBK4RhZTeqV2qRy8=' 'sha256-ohnXFYdjEOtd4bMC3UgJQ6IGtB9V2YcnxUKBGWcJJMc=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2 https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.umd.min.js https://skullnrum.github.io/assets/hidden-passage.js https://skullnrum.pirateking1702.workers.dev/assets/hidden-passage.js https://skullnrum.github.io/assets/restricted-archive.js https://skullnrum.pirateking1702.workers.dev/assets/restricted-archive.js https://skullnrum.github.io/assets/public-shore.js https://skullnrum.pirateking1702.workers.dev/assets/public-shore.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ivemrhhnlkabqnocreho.supabase.co; media-src 'self' blob: data: https://ivemrhhnlkabqnocreho.supabase.co; connect-src 'self' https://ivemrhhnlkabqnocreho.supabase.co wss://ivemrhhnlkabqnocreho.supabase.co https://*.livekit.cloud wss://*.livekit.cloud https://*.livekit.io wss://*.livekit.io https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.e2ee.worker.js; worker-src blob:; frame-src https://challenges.cloudflare.com; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="SKULLNRUM — official artist website. Music, artwork and The Crew. When you die all that’s left is bones.">
@@ -1424,33 +1424,9 @@ body.tx-scroll-lock{position:fixed;inset:0;width:100%;margin:0}
 </style>
 <!-- Retired parchment ledger stylesheet; Inscription presentation is embedded below. -->
 <link rel="stylesheet" href="assets/public-shore.css?v=1">
-</head>
+<style id="crew-only-route">body > main{display:none!important}</style><meta name="robots" content="noindex,follow"></head>
 <body><dialog id="insignia-detail-dialog" aria-labelledby="insignia-detail-name"><div id="insignia-detail-art-wrap"><img id="insignia-detail-art" alt="" draggable="false"></div><h2 id="insignia-detail-name"></h2><p id="insignia-detail-earned"></p><button id="insignia-detail-close" type="button" autofocus>Close</button></dialog><dialog id="mfa-dialog"><h2 id="mfa-title">Two-factor authentication</h2><p id="mfa-info"></p><img id="mfa-qr" alt="Authenticator setup QR code" hidden><p id="mfa-secret" hidden></p><label id="mfa-label" hidden>Six-digit code <input id="mfa-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label><button id="mfa-action" type="button">Set up authenticator</button><button id="mfa-close" type="button">Close</button><p id="mfa-status" role="status"></p></dialog>
 <main>
-<div id="public-shore">
- <header class="shore-header">
-  <a class="shore-wordmark" href="#public-shore" aria-label="SKULLNRUM home">SKULLNRUM</a>
-  <nav class="shore-nav" aria-label="Public navigation">
-   <a href="#public-music">Music</a><a href="#public-art">Artwork</a><a href="#public-about">About</a>
-   <button type="button" class="shore-access" data-shore-entry>Enter the Crew</button>
-  </nav>
- </header>
- <section class="shore-hero" aria-labelledby="shore-title">
-  <div class="shore-hero-art"><img src="assets/bird-skull.png" alt="Original SKULLNRUM bird and skull artwork" fetchpriority="high"></div>
-  <div class="shore-hero-copy"><p class="shore-eyebrow">THE OFFICIAL WORLD OF</p><h1 id="shore-title">SKULLNRUM</h1><p class="shore-motto">When you die all that’s left is bones.</p>
-  <div class="shore-hero-actions"><a href="#public-music" class="shore-primary">Music &amp; art <span aria-hidden="true">↘</span></a><button type="button" class="shore-secondary" data-shore-entry>Enter the Crew <span aria-hidden="true">→</span></button></div></div>
-  <a class="shore-scroll" href="#public-music" aria-label="Explore the website">↓</a>
- </section>
- <section class="shore-section" id="public-music">
-  <p class="shore-eyebrow">I. — SOUND</p><h2>Music</h2><p class="shore-lead">The recordings of SKULLNRUM.</p>
-  <div class="shore-release"><img src="assets/founders-sun.svg" alt="" loading="lazy"><div><p class="shore-eyebrow">PUBLIC RECORDINGS</p><h3>Music &amp; releases</h3><p>Official listening links and release announcements will appear here.</p></div></div>
- </section>
- <section class="shore-section" id="public-art"><p class="shore-eyebrow">II. — IMAGE</p><h2>Artwork</h2><p class="shore-lead">Symbols from the world of SKULLNRUM.</p>
- <div class="shore-art-grid"><figure><div class="shore-art-image"><img src="assets/bird-skull.png" alt="SKULLNRUM bird and skull" loading="lazy"></div><figcaption>The Departure</figcaption></figure><figure><div class="shore-art-image shore-sun"><img src="assets/founders-sun.svg" alt="The original SKULLNRUM Sun insignia" loading="lazy"></div><figcaption>The Sun</figcaption></figure></div>
- <button class="shore-text-button" id="shore-voyage-open" type="button" aria-expanded="false" aria-controls="departure">Experience The Departure <span aria-hidden="true">→</span></button></section>
- <section class="shore-section shore-about" id="public-about"><p class="shore-eyebrow">III. — THE ARTIST</p><h2>SKULLNRUM</h2><p class="shore-lead">Music. Artwork. A world of its own.</p><p>Explore the public work of SKULLNRUM, or enter The Crew, a private world of correspondence, hidden passages and unreleased recordings.</p><button type="button" class="shore-secondary" data-shore-entry>Become a pirate <span aria-hidden="true">→</span></button></section>
- <footer class="shore-footer"><span>SKULLNRUM INC.</span><a href="https://www.instagram.com/zev.stieglitz/" rel="noopener noreferrer">Instagram ↗</a><button type="button" data-shore-entry>Member sign in</button></footer>
-</div>
 <section class="departure" id="departure" aria-label="The Departure and the bottle" hidden>
  <div class="departure-stage" id="departure-stage">
   <button type="button" id="shore-voyage-close" class="shore-voyage-close">← Return to shore</button>
@@ -2498,94 +2474,27 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
 <script defer src="assets/hidden-passage.js" integrity="sha256-3pB7FH5rYRNmEOM0/nsRO9hyr6RuMmO/qq8rG+7BBRI="></script>
 <script defer src="assets/restricted-archive.js" integrity="sha256-9XIe9LVmGQWbfAETusJn8t444FukcLVX7VLIe+WDSg0="></script>
 <script>
-/* Public landing actions only. All account access uses the existing guarded form. */
+/* Crew is a dedicated account route. The public shore lives at /. */
 (() => {
   'use strict';
-  const shore = document.getElementById('public-shore');
-  const departure = document.getElementById('departure');
-  const launch = document.getElementById('shore-voyage-open');
-  const back = document.getElementById('shore-voyage-close');
-  const entry = document.getElementById('open-auth');
-  const modal = document.getElementById('auth-modal');
-  if (!shore || !departure || !launch || !back || !entry || !modal) return;
-  let returnFocus = null;
-  for (const button of shore.querySelectorAll('[data-shore-entry]')) {
-    button.addEventListener('click', () => {
-      returnFocus = button;
-      entry.click();
-      if (!modal.classList.contains('open')) returnFocus = null;
-    });
-  }
-  const onClose = new MutationObserver(() => {
-    if (modal.classList.contains('open') || !returnFocus) return;
-    const target = returnFocus; returnFocus = null;
-    if (!shore.closest('main').hidden) target.focus({preventScroll:true});
+  const main=document.querySelector('body > main'),entry=document.getElementById('open-auth'),modal=document.getElementById('auth-modal');
+  const home=document.getElementById('crew-home'),denied=document.getElementById('access-denied'),warning=document.getElementById('warning-panel');
+  const mfa=document.getElementById('mfa-dialog'),create=document.getElementById('create-tab'),note=document.getElementById('registration-note');
+  if(!main||!entry||!modal||!home||!denied||!warning)return;
+  if(create)create.textContent='Create account';
+  const explain=()=>{if(note&&note.textContent.trim()==='Registration by invitation.')note.textContent='Admission by invitation only.';};
+  if(note){explain();new MutationObserver(explain).observe(note,{childList:true,characterData:true,subtree:true});}
+  const onGate=()=>!main.hidden&&home.hidden&&denied.hidden&&warning.hidden&&!mfa?.open;
+  let wasOpen=modal.classList.contains('open');
+  const observer=new MutationObserver(()=>{
+    const open=modal.classList.contains('open');
+    if(wasOpen&&!open&&onGate()){observer.disconnect();location.replace('/#crew');return;}
+    wasOpen=open;
   });
-  onClose.observe(modal,{attributes:true,attributeFilter:['class']});
-  // Keep the explicit entry route on refresh until authentication is dismissed
-  // or the existing guarded account flow admits the member.
-  const directUrl = new URL(location.href);
-  if (directUrl.searchParams.get('crew') === '1') {
-    const main = shore.closest('main');
-    const crewHome = document.getElementById('crew-home');
-    const denied = document.getElementById('access-denied');
-    const warning = document.getElementById('warning-panel');
-    const create = document.getElementById('create-tab');
-    const note = document.getElementById('registration-note');
-    if (create) create.textContent = 'Create account';
-    const explainInvitation = () => {
-      if (note && note.textContent.trim() === 'Registration by invitation.') {
-        note.textContent = 'Admission by invitation only.';
-      }
-    };
-    if (note) {
-      explainInvitation();
-      new MutationObserver(explainInvitation).observe(note, {
-        childList: true, characterData: true, subtree: true
-      });
-    }
-    // Invitation and recovery links may already have opened the correct modal.
-    // Never replace those flows, or bypass MFA, verification or account checks.
-    if (main && !main.hidden && crewHome?.hidden && denied?.hidden && warning?.hidden) {
-      const previousDisplay = shore.style.display;
-      const previousBackground = modal.style.background;
-      const alreadyOpen = modal.classList.contains('open');
-      if (alreadyOpen || !directUrl.hash) {
-        shore.style.display = 'none';
-        modal.style.background = '#000';
-        if (!alreadyOpen) entry.click();
-        if (modal.classList.contains('open')) {
-          const restore = new MutationObserver(() => {
-            if (modal.classList.contains('open')) return;
-            shore.style.display = previousDisplay;
-            modal.style.background = previousBackground;
-            const url = new URL(location.href);
-            url.searchParams.delete('crew');
-            history.replaceState(history.state, '', url.pathname + url.search + url.hash);
-            restore.disconnect();
-          });
-          restore.observe(modal, {attributes:true, attributeFilter:['class']});
-        } else {
-          shore.style.display = previousDisplay;
-          modal.style.background = previousBackground;
-        }
-      }
-    }
-  }
-  launch.addEventListener('click', () => {
-    departure.hidden = false; launch.setAttribute('aria-expanded','true');
-    requestAnimationFrame(() => {
-      departure.scrollIntoView({behavior:'instant',block:'start'});
-      window.dispatchEvent(new Event('resize'));
-      back.focus({preventScroll:true});
-    });
-  });
-  back.addEventListener('click', () => {
-    departure.hidden = true; launch.setAttribute('aria-expanded','false');
-    launch.scrollIntoView({behavior:'instant',block:'center'});
-    launch.focus({preventScroll:true});
-    window.dispatchEvent(new Event('resize'));
-  });
+  observer.observe(modal,{attributes:true,attributeFilter:['class']});
+  // An existing invitation, recovery, or MFA flow must not be overwritten.
+  if(onGate()&&!modal.classList.contains('open'))entry.click();
+  wasOpen=modal.classList.contains('open');
 })();
 
 /* SKULLNRUM Inscription UI v1 — presentation only */
