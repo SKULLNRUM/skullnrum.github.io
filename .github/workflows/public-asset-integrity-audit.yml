@@ -1,0 +1,24 @@
+name: Public asset integrity audit
+on:
+  push:
+    branches:
+      - security-integrity-audit
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Compute SHA256 for exact pinned dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          for url in 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2' 'https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.umd.min.js' 'https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.e2ee.worker.js'; do
+            curl --fail --silent --show-error --location --max-time 30 --proto '=https' "$url" -o "$RUNNER_TEMP/dependency.js"
+            test -s "$RUNNER_TEMP/dependency.js"
+            node --check "$RUNNER_TEMP/dependency.js"
+            printf '%s sha256-' "$url"
+            openssl dgst -sha256 -binary "$RUNNER_TEMP/dependency.js" | openssl base64 -A
+            printf '\n'
+          done
