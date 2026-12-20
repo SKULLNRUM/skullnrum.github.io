@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- CSP inline script hash must be regenerated whenever the main script changes. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'sha256-mG5NmRtsrsUlGJZcm2uAqtKVvpmEmj/Svh2auS/Qgvo=' 'sha256-HW5kwLCx+w3MKX4aaG44cuvpCHJkJ3503rdnkynbHtM=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2 https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.umd.min.js https://skullnrum.github.io/assets/hidden-passage.js https://skullnrum.github.io/assets/restricted-archive.js https://skullnrum.github.io/assets/public-shore.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ivemrhhnlkabqnocreho.supabase.co; media-src 'self' blob: data: https://ivemrhhnlkabqnocreho.supabase.co; connect-src 'self' https://ivemrhhnlkabqnocreho.supabase.co wss://ivemrhhnlkabqnocreho.supabase.co https://*.livekit.cloud wss://*.livekit.cloud https://*.livekit.io wss://*.livekit.io https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.e2ee.worker.js; worker-src blob:; frame-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'sha256-mG5NmRtsrsUlGJZcm2uAqtKVvpmEmj/Svh2auS/Qgvo=' 'sha256-fD2x3Ga1mIv2i1+n4fR6UpJwOhXhqDAB7yhTQKQIwTU=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2 https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.umd.min.js https://skullnrum.github.io/assets/hidden-passage.js https://skullnrum.github.io/assets/restricted-archive.js https://skullnrum.github.io/assets/public-shore.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ivemrhhnlkabqnocreho.supabase.co; media-src 'self' blob: data: https://ivemrhhnlkabqnocreho.supabase.co; connect-src 'self' https://ivemrhhnlkabqnocreho.supabase.co wss://ivemrhhnlkabqnocreho.supabase.co https://*.livekit.cloud wss://*.livekit.cloud https://*.livekit.io wss://*.livekit.io https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.e2ee.worker.js; worker-src blob:; frame-src 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="SKULLNRUM — official artist website. Music, artwork and The Crew. When you die all that’s left is bones.">
@@ -1413,8 +1413,6 @@ body.tx-scroll-lock{position:fixed;inset:0;width:100%;margin:0}
 #auth-modal.inscription :is(#submit-auth,.inscription-next){min-height:44px!important;display:block;font:400 16px/1.3 Georgia,serif!important;color:#b4474e!important;background:none!important;border:0!important;box-shadow:none!important;text-decoration:none!important;}
 #auth-modal.inscription :is(#forgot-password,#resend-verification,.tab,.inscription-back){font:400 13px/1.3 Georgia,serif!important;color:#93877b!important;text-decoration:none!important;margin:0 auto!important;}
 #auth-modal.inscription .form-message{background:none!important;border:0!important;padding:0!important;}
-#auth-modal.inscription[data-view="form"]:has(#create-tab[hidden]) #registration-note{font-size:0!important;margin-top:16px!important;}
-#auth-modal.inscription[data-view="form"]:has(#create-tab[hidden]) #registration-note::after{content:"Admission by invitation only.";font:400 12px/1.5 Georgia,serif;color:#93877b;}
 #auth-modal.inscription #close-auth{font-size:0!important;left:16px!important;top:max(14px,env(safe-area-inset-top))!important;}
 #auth-modal.inscription #close-auth::before{content:"\2190";font:400 23px/1 Georgia,serif;color:#93877b;}
 #auth-modal.inscription :is(#invitation-letter,#admission,#account-view,#recovery-panel){background:none!important;border:0!important;color:#e3dbcf!important;}
@@ -2494,7 +2492,7 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
     if (create) create.textContent = 'Create account';
     const explainInvitation = () => {
       if (note && note.textContent.trim() === 'Registration by invitation.') {
-        note.textContent = 'New here? Open your invitation link from the Captain to create your account.';
+        note.textContent = 'Admission by invitation only.';
       }
     };
     if (note) {
@@ -2576,7 +2574,7 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
 #auth-modal.inscription #auth-form #password{font-style:normal;letter-spacing:.18em}
 #auth-modal.inscription #auth-form #email{font-size:clamp(19px,5vw,25px)}
 #auth-modal.inscription #auth-form input::placeholder,#auth-modal.inscription #admission-name::placeholder{color:#a99b8a;opacity:1}
-#auth-modal.inscription #auth-form input:focus-visible,#auth-modal.inscription #admission-name:focus-visible{background:#0c0909!important;border:0!important;outline:0}
+#auth-modal.inscription #auth-form input:focus-visible,#auth-modal.inscription #admission-name:focus-visible{background:transparent!important;border:0!important;outline:0}
 #auth-modal.inscription #auth-form input:-webkit-autofill{-webkit-text-fill-color:#d2c5b2!important;-webkit-box-shadow:0 0 0 60px #060606 inset!important}
 #auth-modal.inscription .inscription-diamond{width:7px;height:7px;background:#a72a37;transform:rotate(45deg);margin:8px auto 20px;animation:inscriptionPulse 3s ease-in-out infinite;flex:none}
 #auth-modal.inscription :is(.submit,.inscription-next,.inscription-back,.tab,#forgot-password,#resend-verification){font:400 16px/1.3 Georgia,serif;letter-spacing:0;text-transform:none;background:transparent!important;border:0!important;box-shadow:none!important;color:#c95a65;min-height:44px;padding:10px 12px;cursor:pointer;width:auto;margin:0}
@@ -2608,6 +2606,7 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
 @media(max-height:520px){#auth-modal.inscription .ledger-masthead{margin-bottom:24px}#auth-modal.inscription .auth-panel{padding-top:14px}#auth-modal.inscription .inscription-prompt{margin-bottom:8px}}
 @media(prefers-reduced-motion:reduce){#auth-modal.inscription *,#auth-modal.inscription *::before{animation:none!important;transition:none!important}}
 `;
+  style.textContent += '\n#auth-modal.inscription .auth-panel::before,#auth-modal.inscription .auth-panel::after,#auth-modal.inscription #submit-auth::before,#auth-modal.inscription #submit-auth::after{display:none!important;content:none!important;}\n#auth-modal.inscription .auth-panel{filter:none!important;color-scheme:dark!important;}';
   document.head.append(style);
   // Keep the original inputs, form, button and security handlers. No new auth client.
   const make=(tag,cls,label)=>{const e=document.createElement(tag);e.className=cls;if(label)e.textContent=label;return e};
