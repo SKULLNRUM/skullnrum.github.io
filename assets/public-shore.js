@@ -35,7 +35,7 @@
     if (create) create.textContent = 'Create account';
     const explainInvitation = () => {
       if (note && note.textContent.trim() === 'Registration by invitation.') {
-        note.textContent = 'New here? Open your invitation link from the Captain to create your account.';
+        note.textContent = 'Admission by invitation only.';
       }
     };
     if (note) {
@@ -117,7 +117,7 @@
 #auth-modal.inscription #auth-form #password{font-style:normal;letter-spacing:.18em}
 #auth-modal.inscription #auth-form #email{font-size:clamp(19px,5vw,25px)}
 #auth-modal.inscription #auth-form input::placeholder,#auth-modal.inscription #admission-name::placeholder{color:#a99b8a;opacity:1}
-#auth-modal.inscription #auth-form input:focus-visible,#auth-modal.inscription #admission-name:focus-visible{background:#0c0909!important;border:0!important;outline:0}
+#auth-modal.inscription #auth-form input:focus-visible,#auth-modal.inscription #admission-name:focus-visible{background:transparent!important;border:0!important;outline:0}
 #auth-modal.inscription #auth-form input:-webkit-autofill{-webkit-text-fill-color:#d2c5b2!important;-webkit-box-shadow:0 0 0 60px #060606 inset!important}
 #auth-modal.inscription .inscription-diamond{width:7px;height:7px;background:#a72a37;transform:rotate(45deg);margin:8px auto 20px;animation:inscriptionPulse 3s ease-in-out infinite;flex:none}
 #auth-modal.inscription :is(.submit,.inscription-next,.inscription-back,.tab,#forgot-password,#resend-verification){font:400 16px/1.3 Georgia,serif;letter-spacing:0;text-transform:none;background:transparent!important;border:0!important;box-shadow:none!important;color:#c95a65;min-height:44px;padding:10px 12px;cursor:pointer;width:auto;margin:0}
@@ -149,6 +149,7 @@
 @media(max-height:520px){#auth-modal.inscription .ledger-masthead{margin-bottom:24px}#auth-modal.inscription .auth-panel{padding-top:14px}#auth-modal.inscription .inscription-prompt{margin-bottom:8px}}
 @media(prefers-reduced-motion:reduce){#auth-modal.inscription *,#auth-modal.inscription *::before{animation:none!important;transition:none!important}}
 `;
+  style.textContent += '\n#auth-modal.inscription .auth-panel::before,#auth-modal.inscription .auth-panel::after,#auth-modal.inscription #submit-auth::before,#auth-modal.inscription #submit-auth::after{display:none!important;content:none!important;}\n#auth-modal.inscription .auth-panel{filter:none!important;color-scheme:dark!important;}';
   document.head.append(style);
   // Keep the original inputs, form, button and security handlers. No new auth client.
   const make=(tag,cls,label)=>{const e=document.createElement(tag);e.className=cls;if(label)e.textContent=label;return e};
