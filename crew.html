@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <!-- CSP inline script hash must be regenerated whenever the main script changes. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src https://challenges.cloudflare.com 'sha256-HwIOb4YhMwj7QnDNSBOFKVDx1fHjcZ7VfXP5xIXmmAY=' 'sha256-IONiIW4MryUaobkDSrwLf4374k4Tpm4Aj8SINJ3AA3Q=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2 https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.umd.min.js https://skullnrum.github.io/assets/hidden-passage.js https://skullnrum.pirateking1702.workers.dev/assets/hidden-passage.js https://skullnrum.github.io/assets/restricted-archive.js https://skullnrum.pirateking1702.workers.dev/assets/restricted-archive.js https://skullnrum.github.io/assets/public-shore.js https://skullnrum.pirateking1702.workers.dev/assets/public-shore.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ivemrhhnlkabqnocreho.supabase.co; media-src 'self' blob: data: https://ivemrhhnlkabqnocreho.supabase.co; connect-src 'self' https://ivemrhhnlkabqnocreho.supabase.co wss://ivemrhhnlkabqnocreho.supabase.co https://*.livekit.cloud wss://*.livekit.cloud https://*.livekit.io wss://*.livekit.io https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.e2ee.worker.js; worker-src blob:; frame-src https://challenges.cloudflare.com; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src https://challenges.cloudflare.com 'sha256-CdjAw+rth0jx30Ir9JhiarRMGrZMfEmTY6UfFpz+CSE=' 'sha256-IONiIW4MryUaobkDSrwLf4374k4Tpm4Aj8SINJ3AA3Q=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2 https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.umd.min.js https://skullnrum.github.io/assets/hidden-passage.js https://skullnrum.pirateking1702.workers.dev/assets/hidden-passage.js https://skullnrum.github.io/assets/restricted-archive.js https://skullnrum.pirateking1702.workers.dev/assets/restricted-archive.js https://skullnrum.github.io/assets/public-shore.js https://skullnrum.pirateking1702.workers.dev/assets/public-shore.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ivemrhhnlkabqnocreho.supabase.co; media-src 'self' blob: data: https://ivemrhhnlkabqnocreho.supabase.co; connect-src 'self' https://ivemrhhnlkabqnocreho.supabase.co wss://ivemrhhnlkabqnocreho.supabase.co https://*.livekit.cloud wss://*.livekit.cloud https://*.livekit.io wss://*.livekit.io https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.e2ee.worker.js; worker-src blob:; frame-src https://challenges.cloudflare.com; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="SKULLNRUM — official artist website. Music, artwork and The Crew. When you die all that’s left is bones.">
@@ -1626,24 +1626,59 @@ function ritualBegin(anchor){
   }
   return captchaLoader;
  }
+ class VerificationError extends Error {}
+ // Load the library early. Only request a single-use token for a submitted action.
+ document.getElementById('email').addEventListener('focus',()=>{
+  loadCaptcha().catch(()=>{}); // A failed load can be retried when submitted.
+ },{once:true});
  async function authCaptcha(){
-  if(captchaPending)throw Error('Security verification already in progress');
-  captchaPending=true;let api,id=null;
+  if(captchaPending)throw new VerificationError('Verification is already in progress.');
+  captchaPending=true;
+  let api,id=null;
+  const openForm=()=>modal.classList.contains('open')&&!form.hidden;
   try{
-   message.textContent='Verifying security…';
-   api=await loadCaptcha();
-   if(!modal.classList.contains('open')||form.hidden)throw Error('Sign-in closed');
+   message.textContent='Loading Cloudflare verification…';
+   try{api=await loadCaptcha()}catch{
+    throw new VerificationError('Cloudflare could not load. Check whether your browser or network blocks challenges.cloudflare.com, then try again.');
+   }
+   if(!openForm())throw new VerificationError('Sign-in closed.');
    captchaBox.hidden=false;
+   message.textContent='Complete the Cloudflare check above if prompted.';
    return await new Promise((resolve,reject)=>{
-    let finished=false;
-    const finish=(token)=>{if(finished)return;finished=true;clearTimeout(timeout);clearInterval(watch);captchaCancel=null;if(typeof token==='string'&&token&&modal.classList.contains('open')&&!form.hidden)resolve(token);else reject(Error('Security verification not completed'));};
-    const timeout=setTimeout(()=>finish(null),150000);
-    const watch=setInterval(()=>{if(!modal.classList.contains('open')||form.hidden)finish(null);},250);
+    let finished=false,failures=0;
+    const finish=(token,reason)=>{
+     if(finished)return;
+     finished=true;clearTimeout(timeout);clearInterval(watch);captchaCancel=null;
+     if(typeof token==='string'&&token&&openForm())resolve(token);
+     else reject(new VerificationError(reason||'Verification was cancelled. Please try again.'));
+    };
+    const timedOut=()=>finish(null,'Verification timed out. Try again for a fresh check.');
+    const timeout=setTimeout(timedOut,150000);
+    const watch=setInterval(()=>{if(!openForm())finish(null)},250);
     captchaCancel=()=>finish(null);
-    try{id=api.render(captchaBox,{sitekey:captchaSiteKey,theme:'dark',size:captchaBox.clientWidth>=300?'normal':'compact',appearance:'interaction-only','response-field':false,retry:'never',callback:finish,'error-callback':()=>{finish(null);return true;},'expired-callback':()=>finish(null),'timeout-callback':()=>finish(null),'unsupported-callback':()=>finish(null)});if(typeof id!=='string')finish(null);}catch{finish(null);}
+    const failed=value=>{
+     if(finished)return true;
+     const code=/^[0-9]{6}$/.test(String(value))?String(value):'unknown';
+     if(code==='110200')finish(null,'Cloudflare does not recognize this site address (110200). Please report this to the site owner.');
+     else if(/^(100|1101|1104|400)/.test(code)||++failures>=2)
+      finish(null,'Cloudflare check failed ('+code+'). Reload the page or try another network.');
+     else message.textContent='Cloudflare check interrupted ('+code+'). Retrying…';
+     return true;
+    };
+    try{
+     id=api.render(captchaBox,{
+      sitekey:captchaSiteKey,theme:'dark',size:captchaBox.clientWidth>=300?'normal':'compact',
+      appearance:'always','response-field':false,retry:'auto','retry-interval':5000,
+      callback:token=>finish(token),'error-callback':failed,
+      'expired-callback':timedOut,'timeout-callback':timedOut,
+      'unsupported-callback':()=>finish(null,'Cloudflare does not support this browser. Try an updated browser.')
+     });
+     if(id==null)finish(null,'Cloudflare could not start. Please reload the page.');
+     if(!finished)captchaBox.scrollIntoView({block:'nearest'});
+    }catch{finish(null,'Cloudflare could not open the check. Please reload the page.')}
    });
   }finally{
-   if(api&&id!==null){try{api.remove(id);}catch{}}
+   if(api&&id!=null){try{api.remove(id)}catch{}}
    captchaBox.replaceChildren();captchaBox.hidden=true;captchaPending=false;captchaCancel=null;
   }
  }
@@ -2321,8 +2356,8 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
  const resendButton=document.getElementById('resend-verification');
  let resendUntil=0,resendBusy=false,resendTimer;
  function paintResend(){const seconds=Math.max(0,Math.ceil((resendUntil-Date.now())/1000));resendButton.disabled=resendBusy||seconds>0;resendButton.textContent=resendBusy?'Requesting…':seconds?'Resend verification ('+seconds+'s)':'Resend verification email';if(!seconds&&!resendBusy)clearInterval(resendTimer);}
- resendButton.onclick=async()=>{if(captchaPending||resendBusy||Date.now()<resendUntil)return;const email=document.getElementById('email');if(!email.value||!email.checkValidity()){message.textContent='Enter your registration email first.';email.focus();return;}if(!db){message.textContent='Connection unavailable. Please reload.';return;}resendBusy=true;paintResend();try{const {error}=await db.auth.resend({type:'signup',email:email.value.trim(),options:{emailRedirectTo:location.origin+'/',captchaToken:await authCaptcha()}});if(error){message.textContent=error.status===429?'Too many email requests. Try again later.':'Unable to request verification right now. Try again later.';}else{message.textContent='If verification is pending, an email has been requested. Check your inbox and spam folder.';}}catch{message.textContent='Security verification or connection failed. Please try again.';}finally{resendBusy=false;resendUntil=Date.now()+60000;clearInterval(resendTimer);resendTimer=setInterval(paintResend,1000);paintResend();}};
- document.getElementById('forgot-password').onclick=async()=>{if(captchaPending)return;const email=document.getElementById('email');if(!email.value||!email.checkValidity()){message.textContent='Enter your email address first.';email.focus();return;}const b=document.getElementById('forgot-password');b.disabled=true;try{const {error}=await db.auth.resetPasswordForEmail(email.value.trim(),{redirectTo:location.origin+'/',captchaToken:await authCaptcha()});if(error)throw error;message.textContent='If this account exists, check your email for a recovery link.';}catch{message.textContent='Unable to complete security verification or send request. Try again.';}finally{b.disabled=false;}};
+ resendButton.onclick=async()=>{if(captchaPending||resendBusy||Date.now()<resendUntil)return;const email=document.getElementById('email');if(!email.value||!email.checkValidity()){message.textContent='Enter your registration email first.';email.focus();return;}if(!db){message.textContent='Connection unavailable. Please reload.';return;}resendBusy=true;paintResend();try{const {error}=await db.auth.resend({type:'signup',email:email.value.trim(),options:{emailRedirectTo:location.origin+'/',captchaToken:await authCaptcha()}});if(error){message.textContent=error.status===429?'Too many email requests. Try again later.':'Unable to request verification right now. Try again later.';}else{message.textContent='If verification is pending, an email has been requested. Check your inbox and spam folder.';}}catch(err){message.textContent=err instanceof VerificationError?err.message:'Could not reach the verification email service.';}finally{resendBusy=false;resendUntil=Date.now()+60000;clearInterval(resendTimer);resendTimer=setInterval(paintResend,1000);paintResend();}};
+ document.getElementById('forgot-password').onclick=async()=>{if(captchaPending)return;const email=document.getElementById('email');if(!email.value||!email.checkValidity()){message.textContent='Enter your email address first.';email.focus();return;}const b=document.getElementById('forgot-password');b.disabled=true;try{const {error}=await db.auth.resetPasswordForEmail(email.value.trim(),{redirectTo:location.origin+'/',captchaToken:await authCaptcha()});if(error)throw error;message.textContent='If this account exists, check your email for a recovery link.';}catch(err){message.textContent=err instanceof VerificationError?err.message:'Could not request the reset email. Please try again later.';}finally{b.disabled=false;}};
  document.getElementById('recovery-form').onsubmit=async e=>{e.preventDefault();const status=document.getElementById('recovery-status'),button=e.target.querySelector('button'),password=document.getElementById('new-password').value;if(!recoveryAuthorized){status.textContent='Open a fresh recovery email link.';return;}if(password!==document.getElementById('confirm-password').value){status.textContent='Passwords must match.';return;}button.disabled=true;try{const assurance=await db.auth.mfa.getAuthenticatorAssuranceLevel();if(assurance.error)throw assurance.error;if(assurance.data.nextLevel==='aal2'&&assurance.data.currentLevel!=='aal2'){await openMfa(true);status.textContent='Verify your authenticator, then submit again.';return;}const {error}=await db.auth.updateUser({password});if(error)throw error;await db.auth.signOut({scope:'global'});e.target.reset();recovering=false;recoveryAuthorized=false;location.replace(location.origin+'/');}catch(err){status.textContent=err?.message||'Password reset failed.';}finally{button.disabled=false;}};
  async function refreshAccount(){
   const done=modal.classList.contains('open')?ritualBegin(message):()=>{};
@@ -2389,7 +2424,7 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
   e.preventDefault();
   if(captchaPending||submit.disabled)return;
   if(!db){message.textContent='Connection unavailable. Please reload.';return;}
-  submit.disabled=true;message.textContent='Signing in…';const finishRitual=ritualBegin(message);
+  let signedIn=false;submit.disabled=true;message.textContent='Signing in…';const finishRitual=ritualBegin(message);
   try{
    if(mode==='create'){
     if(!await registrationState()){message.textContent='Registration unavailable or invitation invalid.';return;}if(invitation){const check=await db.rpc('check_crew_invitation',{p_token:invitation,p_email:document.getElementById('email').value.trim()});if(check.error||check.data!==true){message.textContent='Invitation unavailable or email does not match.';return;}}
@@ -2411,8 +2446,8 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
     message.textContent=error.status===429?'Too many attempts. Wait before trying again.':reasons.get(error.code)||'Sign-in unavailable. Check your connection and try again.';
     return;
    }
-   form.reset();message.textContent='';await refreshAccount();
-  }catch{message.textContent='Security verification or connection failed. Please try again.';}finally{submit.disabled=false;finishRitual();}
+   signedIn=true;form.reset();message.textContent='';await refreshAccount();
+  }catch(err){message.textContent=err instanceof VerificationError?err.message:signedIn?'Signed in, but your Crew profile could not load. Reload this page.':'The account request failed. Please check your connection and retry.';}finally{submit.disabled=false;finishRitual();}
  });
 
  // Artwork and recording manifest intentionally empty until the original assets and private audio are available.
