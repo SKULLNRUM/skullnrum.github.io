@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <!-- CSP inline script hash must be regenerated whenever the main script changes. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src https://challenges.cloudflare.com 'sha256-FciiSiAYCrgArZhI1/0KsZ5u+P/vEbl1iwGICXbA8lc=' 'sha256-ohnXFYdjEOtd4bMC3UgJQ6IGtB9V2YcnxUKBGWcJJMc=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2 https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.umd.min.js https://skullnrum.github.io/assets/hidden-passage.js https://skullnrum.pirateking1702.workers.dev/assets/hidden-passage.js https://skullnrum.github.io/assets/restricted-archive.js https://skullnrum.pirateking1702.workers.dev/assets/restricted-archive.js https://skullnrum.github.io/assets/public-shore.js https://skullnrum.pirateking1702.workers.dev/assets/public-shore.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ivemrhhnlkabqnocreho.supabase.co; media-src 'self' blob: data: https://ivemrhhnlkabqnocreho.supabase.co; connect-src 'self' https://ivemrhhnlkabqnocreho.supabase.co wss://ivemrhhnlkabqnocreho.supabase.co https://*.livekit.cloud wss://*.livekit.cloud https://*.livekit.io wss://*.livekit.io https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.e2ee.worker.js; worker-src blob:; frame-src https://challenges.cloudflare.com; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src https://challenges.cloudflare.com 'sha256-HwIOb4YhMwj7QnDNSBOFKVDx1fHjcZ7VfXP5xIXmmAY=' 'sha256-IONiIW4MryUaobkDSrwLf4374k4Tpm4Aj8SINJ3AA3Q=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2 https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.umd.min.js https://skullnrum.github.io/assets/hidden-passage.js https://skullnrum.pirateking1702.workers.dev/assets/hidden-passage.js https://skullnrum.github.io/assets/restricted-archive.js https://skullnrum.pirateking1702.workers.dev/assets/restricted-archive.js https://skullnrum.github.io/assets/public-shore.js https://skullnrum.pirateking1702.workers.dev/assets/public-shore.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ivemrhhnlkabqnocreho.supabase.co; media-src 'self' blob: data: https://ivemrhhnlkabqnocreho.supabase.co; connect-src 'self' https://ivemrhhnlkabqnocreho.supabase.co wss://ivemrhhnlkabqnocreho.supabase.co https://*.livekit.cloud wss://*.livekit.cloud https://*.livekit.io wss://*.livekit.io https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.e2ee.worker.js; worker-src blob:; frame-src https://challenges.cloudflare.com; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="SKULLNRUM — official artist website. Music, artwork and The Crew. When you die all that’s left is bones.">
@@ -1500,8 +1500,8 @@ body.tx-scroll-lock{position:fixed;inset:0;width:100%;margin:0}
   </div>
   <form id="auth-form">
    <div class="field" id="name-field" hidden><label for="display-name">Thy crew name</label><input id="display-name" name="displayName" autocomplete="nickname"></div>
-   <div class="field"><label for="email">I. Thy name <span class="ledger-field-hint">— email</span></label><input id="email" name="email" type="email" autocomplete="email" required></div>
-   <div class="field"><label for="password">II. Thy secret <span class="ledger-field-hint">— password</span></label><input id="password" name="password" type="password" autocomplete="current-password" minlength="8" required></div>
+   <div class="field"><label for="email">I. Thy name <span class="ledger-field-hint">— email</span></label><input id="email" name="email" type="email" autocomplete="username" autocorrect="off" required></div>
+   <div class="field"><label for="password">II. Thy secret <span class="ledger-field-hint">— password</span></label><input id="password" name="password" type="password" autocomplete="current-password" minlength="1" required></div>
    <button type="button" id="forgot-password">Forgotten thy secret?</button>
    <div id="auth-turnstile" hidden style="width:100%;display:grid;justify-items:center;margin:8px 0" aria-label="Security verification"></div>
    <button class="submit" id="submit-auth" type="submit" title="Break the seal">Sign in</button>
@@ -2373,6 +2373,8 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
   create.setAttribute('aria-selected',String(creating));
   nameField.hidden=!creating;
   document.getElementById('display-name').required=creating;
+  document.getElementById('email').autocomplete=creating?'email':'username';
+  document.getElementById('password').minLength=creating?8:1;
   document.getElementById('password').autocomplete=creating?'new-password':'current-password';
   submit.textContent=creating?'Create account':'Sign in';
   message.textContent='';
@@ -2400,7 +2402,15 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
     setMode('signin');document.getElementById('password').value='';resendUntil=Date.now()+60000;clearInterval(resendTimer);resendTimer=setInterval(paintResend,1000);paintResend();message.textContent='Check your email to verify. If it does not arrive, use Resend verification email.';return;
    }
    const {error}=await db.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value,options:{captchaToken:await authCaptcha()}});
-   if(error){message.textContent=error.code==='email_not_confirmed'?'Verify your email first, or press Resend verification email.':'Unable to sign in. Check your credentials and try again.';return;}
+   if(error){
+    const reasons=new Map([
+     ['email_not_confirmed','Verify your email first, or press Resend verification email.'],
+     ['invalid_credentials','Email and password did not match. Check the email above or use “Forgotten thy secret?” to reset your password.'],
+     ['captcha_failed','Security verification failed. Please try again.']
+    ]);
+    message.textContent=error.status===429?'Too many attempts. Wait before trying again.':reasons.get(error.code)||'Sign-in unavailable. Check your connection and try again.';
+    return;
+   }
    form.reset();message.textContent='';await refreshAccount();
   }catch{message.textContent='Security verification or connection failed. Please try again.';}finally{submit.disabled=false;finishRitual();}
  });
@@ -2657,6 +2667,35 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
   const steps=make('div','inscription-steps');steps.setAttribute('aria-hidden','true');
   const verifyBack=make('button','inscription-back','Back to sign in');verifyBack.type='button';verifyBack.hidden=true;
   form.prepend(prompt);
+  const identity=make('p','inscription-identity');
+  const reveal=make('button','inscription-back','Show password');
+  reveal.type='button';
+  reveal.setAttribute('aria-controls','password');
+  const [,emailInput,secret]=fields;
+  secret.before(identity);
+  secret.after(reveal);
+  identity.style.cssText='overflow-wrap:anywhere;font:16px/1.4 Georgia,serif;color:#d2c5b2;margin:0 0 8px';
+  let reviewedEmail='';
+  function mask(){
+    if(secret.type!=='password')secret.type='password';
+    reveal.textContent='Show password';
+  }
+  reveal.onclick=()=>{
+    if(secret.type==='password'){secret.type='text';reveal.textContent='Hide password'}
+    else mask();
+  };
+  form.addEventListener('reset',mask);
+  form.addEventListener('submit',mask,true);
+  close.addEventListener('click',mask);
+  modal.addEventListener('keydown',e=>{if(e.key==='Escape')mask()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)mask()});
+  function confirmIdentity(){
+    if(reviewedEmail===emailInput.value.trim())return true;
+    mask();emailInput.value=reviewedEmail;secret.value='';
+    message.textContent='Autofill changed your email. Check the address and enter your password again.';
+    return false;
+  }
+  forgot.addEventListener('click',e=>{if(!confirmIdentity()){e.preventDefault();e.stopImmediatePropagation()}},true);
   submit.before(diamond,next);
   submit.after(back,verifyBack,steps);
   // Keep recovery controls reachable after the primary action.
@@ -2688,6 +2727,8 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
     const stage=verification?'verify':seq[index];
     modal.dataset.stage=stage;
     const final=stage==='password';
+    if(!final){mask();identity.textContent='';reviewedEmail=''}
+    else if(previousStage!==stage){reviewedEmail=emailInput.value.trim();identity.textContent=reviewedEmail}
     const text=verification?'Verify your email':stage==='name'?'What shall we call you?':stage==='email'?(creating()?'Where shall we reach you?':'Welcome back.'):'Secret password';
     if(prompt.textContent!==text)prompt.textContent=text;
     next.hidden=verification||final;
@@ -2709,7 +2750,8 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
     let error='';
     if(stage==='name'&&!/^[A-Za-z0-9_]{3,24}$/.test(f.value.trim()))error='Use 3–24 letters, numbers or underscores.';
     else if(stage==='email'&&(!f.value.trim()||!f.checkValidity()))error='Enter a valid email address.';
-    else if(stage==='password'&&f.value.length<8)error='Enter a password of at least 8 characters.';
+    else if(stage==='password'&&!f.value)error='Enter your password.';
+    else if(stage==='password'&&creating()&&f.value.length<8)error='Enter a password of at least 8 characters.';
     if(error){message.textContent=error;f.focus({preventScroll:true});return false}
     return true;
   }
@@ -2728,6 +2770,7 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
     if(!normalView()||verification||submit.disabled){e.preventDefault();e.stopImmediatePropagation();return}
     const seq=flow();
     if(index<seq.length-1){e.preventDefault();e.stopImmediatePropagation();advance();return}
+    if(!confirmIdentity()){e.preventDefault();e.stopImmediatePropagation();return}
     for(let i=0;i<seq.length;i++){
       if(!valid(seq[i])){e.preventDefault();e.stopImmediatePropagation();index=i;render(true);return}
     }
