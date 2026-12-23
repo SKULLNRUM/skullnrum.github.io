@@ -58,6 +58,7 @@ html,body,#sea,header{background:#08090a;color:#d2d3d4}header{border-color:#3537
  body:has(#locker:not([hidden]),#isle15:not([hidden])) #sea *,
  body:has(#locker:not([hidden]),#isle15:not([hidden])) #sea *::before,
  body:has(#locker:not([hidden]),#isle15:not([hidden])) #sea *::after{animation-play-state:paused!important}
+ body:has(#locker:not([hidden]),#isle15:not([hidden])) #sea{visibility:hidden;content-visibility:hidden}
  #isle15 #returnMemory{position:absolute;right:20px;top:76px;z-index:30;color:#f3e1be;background:#080706db;border:1px solid #98754b;padding:10px 16px}
  #isle15 #returnMemory[hidden]{display:none}
 }
