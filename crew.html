@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <!-- CSP inline script hash must be regenerated whenever the main script changes. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src https://challenges.cloudflare.com 'sha256-CdjAw+rth0jx30Ir9JhiarRMGrZMfEmTY6UfFpz+CSE=' 'sha256-IONiIW4MryUaobkDSrwLf4374k4Tpm4Aj8SINJ3AA3Q=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2 https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.umd.min.js https://skullnrum.github.io/assets/hidden-passage.js https://skullnrum.pirateking1702.workers.dev/assets/hidden-passage.js https://skullnrum.github.io/assets/restricted-archive.js https://skullnrum.pirateking1702.workers.dev/assets/restricted-archive.js https://skullnrum.github.io/assets/public-shore.js https://skullnrum.pirateking1702.workers.dev/assets/public-shore.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ivemrhhnlkabqnocreho.supabase.co; media-src 'self' blob: data: https://ivemrhhnlkabqnocreho.supabase.co; connect-src 'self' https://ivemrhhnlkabqnocreho.supabase.co wss://ivemrhhnlkabqnocreho.supabase.co https://*.livekit.cloud wss://*.livekit.cloud https://*.livekit.io wss://*.livekit.io https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.e2ee.worker.js; worker-src blob:; frame-src https://challenges.cloudflare.com; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src https://challenges.cloudflare.com 'sha256-awgZyaZUuilCCLtMs16gHD8y7WNF2d1R5flNjwKJzJM=' 'sha256-U9lMkm29YRmW5ccpR+bCbAFXS1dJwOV2/yW/H2XsJEc=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2 https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.umd.min.js https://skullnrum.github.io/assets/hidden-passage.js https://skullnrum.pirateking1702.workers.dev/assets/hidden-passage.js https://skullnrum.github.io/assets/restricted-archive.js https://skullnrum.pirateking1702.workers.dev/assets/restricted-archive.js https://skullnrum.github.io/assets/public-shore.js https://skullnrum.pirateking1702.workers.dev/assets/public-shore.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ivemrhhnlkabqnocreho.supabase.co; media-src 'self' blob: data: https://ivemrhhnlkabqnocreho.supabase.co; connect-src 'self' https://ivemrhhnlkabqnocreho.supabase.co wss://ivemrhhnlkabqnocreho.supabase.co https://*.livekit.cloud wss://*.livekit.cloud https://*.livekit.io wss://*.livekit.io https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.e2ee.worker.js; worker-src blob:; frame-src https://challenges.cloudflare.com; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="SKULLNRUM — official artist website. Music, artwork and The Crew. When you die all that’s left is bones.">
@@ -2439,8 +2439,8 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
    const {error}=await db.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value,options:{captchaToken:await authCaptcha()}});
    if(error){
     const reasons=new Map([
-     ['email_not_confirmed','Verify your email first, or press Resend verification email.'],
-     ['invalid_credentials','Email and password did not match. Check the email above or use “Forgotten thy secret?” to reset your password.'],
+     ['email_not_confirmed','Open “Need help?” to resend your verification email.'],
+     ['invalid_credentials','Email and password did not match. Open “Need help?” to check the email or reset your password.'],
      ['captcha_failed','Security verification failed. Please try again.']
     ]);
     message.textContent=error.status===429?'Too many attempts. Wait before trying again.':reasons.get(error.code)||'Sign-in unavailable. Check your connection and try again.';
@@ -2692,6 +2692,26 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
 @media(prefers-reduced-motion:reduce){#auth-modal.inscription *,#auth-modal.inscription *::before{animation:none!important;transition:none!important}}
 `;
   style.textContent += '\n#auth-modal.inscription .auth-panel::before,#auth-modal.inscription .auth-panel::after,#auth-modal.inscription #submit-auth::before,#auth-modal.inscription #submit-auth::after{display:none!important;content:none!important;}\n#auth-modal.inscription .auth-panel{filter:none!important;color-scheme:dark!important;}';
+  style.textContent+=`
+#auth-modal.inscription[data-minimal] .ledger-masthead{margin-bottom:clamp(42px,9svh,88px)!important}
+#auth-modal.inscription[data-minimal] .ledger-masthead .auth-kicker{color:#d73949!important;font:400 29px Georgia,serif!important;letter-spacing:-.035em!important;transform:scaleY(1.13)}
+#auth-modal.inscription[data-minimal] :is(#registration-note,.tabs,.inscription-steps,.inscription-diamond,.inscription-identity){display:none!important}
+#auth-modal.inscription[data-minimal] .inscription-prompt{font-size:clamp(27px,8vw,34px)!important;letter-spacing:-.035em;margin-bottom:18px!important}
+#auth-modal.inscription[data-minimal] #auth-form .field{max-width:292px;border-bottom:1px solid #634e48!important;padding:0!important}
+#auth-modal.inscription[data-minimal] #auth-form .field:focus-within{border-bottom-color:#a94a51!important}
+#auth-modal.inscription[data-minimal] #auth-form #password{font-size:20px!important;letter-spacing:.09em!important;padding-inline:10px!important}
+#auth-modal.inscription[data-minimal] #auth-form #password[type=text]{font-size:17px!important;letter-spacing:0!important}
+#auth-modal.inscription .secret-row{display:flex;align-items:center;width:100%;padding-left:44px}
+#auth-modal.inscription .secret-row input{min-width:0;flex:1}
+#auth-modal.inscription #auth-form .secret-eye{display:grid;place-items:center;flex:none;width:44px;height:48px;background:none;border:none;padding:0;color:#bcafa0;cursor:pointer}
+#auth-modal.inscription .secret-eye[aria-label="Show password"] .slash{display:none}
+#auth-modal.inscription[data-minimal] #auth-form #submit-auth{font-size:22px!important;color:#e24454!important;margin:28px auto 0!important}
+#auth-modal.inscription #auth-form .sign-help{font:italic 16px Georgia,serif;margin:22px auto 0;background:none;border:0;color:#c4b6a6;min-height:44px;cursor:pointer}
+#auth-modal.inscription #auth-form .help-address{color:#c4b6a6;overflow-wrap:anywhere;max-width:100%;font:15px Georgia,serif;margin:4px 0}
+#auth-modal.inscription[data-minimal] #auth-form :is(#forgot-password,#resend-verification){min-height:44px;font-size:15px!important}
+#auth-modal.inscription[data-minimal] .auth-panel{padding-block:48px 24px!important}
+@media(max-height:560px){#auth-modal.inscription[data-minimal] .ledger-masthead{margin-bottom:18px!important}#auth-modal.inscription[data-minimal] #auth-form :is(.sign-help,#submit-auth){margin-top:8px!important}}
+`;
   document.head.append(style);
   // Keep the original inputs, form, button and security handlers. No new auth client.
   const make=(tag,cls,label)=>{const e=document.createElement(tag);e.className=cls;if(label)e.textContent=label;return e};
@@ -2703,20 +2723,23 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
   const verifyBack=make('button','inscription-back','Back to sign in');verifyBack.type='button';verifyBack.hidden=true;
   form.prepend(prompt);
   const identity=make('p','inscription-identity');
-  const reveal=make('button','inscription-back','Show password');
+  const reveal=make('button','secret-eye');
+  reveal.setAttribute('aria-label','Show password');
+  reveal.innerHTML='<svg width="25" height="22" viewBox="0 0 26 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M1 11Q13 -4 25 11Q13 26 1 11Z"/><circle cx="13" cy="11" r="3.5"/><path class="slash" d="M4 2L22 20"/></svg>';
   reveal.type='button';
   reveal.setAttribute('aria-controls','password');
   const [,emailInput,secret]=fields;
   secret.before(identity);
-  secret.after(reveal);
+  const row=make('div','secret-row');
+  secret.before(row);row.append(secret,reveal);
   identity.style.cssText='overflow-wrap:anywhere;font:16px/1.4 Georgia,serif;color:#d2c5b2;margin:0 0 8px';
   let reviewedEmail='';
   function mask(){
     if(secret.type!=='password')secret.type='password';
-    reveal.textContent='Show password';
+    reveal.setAttribute('aria-label','Show password');
   }
   reveal.onclick=()=>{
-    if(secret.type==='password'){secret.type='text';reveal.textContent='Hide password'}
+    if(secret.type==='password'){secret.type='text';reveal.setAttribute('aria-label','Hide password')}
     else mask();
   };
   form.addEventListener('reset',mask);
@@ -2734,7 +2757,17 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
   submit.before(diamond,next);
   submit.after(back,verifyBack,steps);
   // Keep recovery controls reachable after the primary action.
-  steps.after(forgot,resend,message);
+  const help=make('button','sign-help','Need help?'),address=make('p','help-address');
+  help.type='button';help.setAttribute('aria-controls','forgot-password resend-verification');
+  let expanded=false;
+  help.onclick=()=>{mask();expanded=!expanded;render()};
+  steps.after(help,address,forgot,resend,message);
+  close.addEventListener('click',event=>{
+    if(!modal.hasAttribute('data-minimal')||submit.disabled||!get('auth-turnstile').hidden)return;
+    event.preventDefault();event.stopImmediatePropagation();
+    if(expanded){expanded=false;render();help.focus();return}
+    secret.value='';back.click();
+  },true);
   const ids=['name','email','password'];
   fields.forEach((f,i)=>{f.closest('.field').dataset.inscriptionField=ids[i];f.placeholder=['Thy name','Email address','Secret password'][i];f.setAttribute('aria-label',['Crew name','Email address','Secret password'][i]);if(i!==2){f.autocapitalize='none';f.spellcheck=false}});
   fields[0].maxLength=24;
@@ -2757,6 +2790,7 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
     if(msg.startsWith('Check your email to verify.'))verification=true;
     const kind=!recovery.hidden?'recovery':!admission.hidden?'admission':!letter.hidden?'letter':!account.hidden?'account':normalView()?(verification?'verify':'form'):'other';
     modal.dataset.view=kind;
+    if(kind!=='form'){modal.removeAttribute('data-minimal');close.setAttribute('aria-label','Close');expanded=false}
     if(kind!=='form'&&kind!=='verify')return;
     const seq=flow();index=Math.min(index,seq.length-1);
     const stage=verification?'verify':seq[index];
@@ -2766,13 +2800,23 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
     else if(previousStage!==stage){reviewedEmail=emailInput.value.trim();identity.textContent=reviewedEmail}
     const text=verification?'Verify your email':stage==='name'?'What shall we call you?':stage==='email'?(creating()?'Where shall we reach you?':'Welcome back.'):'Secret password';
     if(prompt.textContent!==text)prompt.textContent=text;
+    const minimal=final&&!creating();
+    modal.toggleAttribute('data-minimal',minimal);
+    if(!minimal||previousStage!==stage)expanded=false;
+    close.setAttribute('aria-label',minimal?(expanded?'Back to password':'Back to email'):'Close');
+    secret.placeholder=minimal?'':'Secret password';
+    help.hidden=!minimal;
+    help.setAttribute('aria-expanded',String(expanded));
+    help.textContent=expanded?'Close help':'Need help?';
+    address.hidden=!expanded;
+    address.textContent=expanded?reviewedEmail:'';
     next.hidden=verification||final;
     submit.hidden=verification||!final;
-    back.hidden=verification||index===0;
+    back.hidden=verification||index===0||minimal;
     verifyBack.hidden=!verification;
-    forgot.hidden=verification||creating()||stage!=='password';
+    forgot.hidden=!expanded;
     // Preserve the real resend handler and its countdown, including after registration.
-    resend.hidden=!verification&&(creating()||stage!=='password');
+    resend.hidden=!verification&&!expanded;
     diamond.hidden=verification;
     if(stage!==previousStage||steps.childElementCount!==seq.length){steps.replaceChildren(...seq.map((_,i)=>make('i',i<=index?'on':'')));previousStage=stage;}
     steps.hidden=verification;
