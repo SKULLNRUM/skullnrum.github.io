@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <!-- CSP inline script hash must be regenerated whenever the main script changes. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src https://challenges.cloudflare.com 'sha256-jVHFMMp/unJ6ak/8yigeFSZE37cbN9j9rfTIy+kC8rs=' 'sha256-U9lMkm29YRmW5ccpR+bCbAFXS1dJwOV2/yW/H2XsJEc=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2 https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.umd.min.js https://skullnrum.github.io/assets/hidden-passage.js https://skullnrum.pirateking1702.workers.dev/assets/hidden-passage.js https://skullnrum.github.io/assets/restricted-archive.js https://skullnrum.pirateking1702.workers.dev/assets/restricted-archive.js https://skullnrum.github.io/assets/public-shore.js https://skullnrum.pirateking1702.workers.dev/assets/public-shore.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ivemrhhnlkabqnocreho.supabase.co; media-src 'self' blob: data: https://ivemrhhnlkabqnocreho.supabase.co; connect-src 'self' https://ivemrhhnlkabqnocreho.supabase.co wss://ivemrhhnlkabqnocreho.supabase.co https://*.livekit.cloud wss://*.livekit.cloud https://*.livekit.io wss://*.livekit.io https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.e2ee.worker.js; worker-src blob:; frame-src https://challenges.cloudflare.com; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src https://challenges.cloudflare.com 'sha256-0IjCul5HNQ9fQfpdHbxklu/Qkdiz8MjiEsNL9R/ChD4=' 'sha256-U9lMkm29YRmW5ccpR+bCbAFXS1dJwOV2/yW/H2XsJEc=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2 https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.umd.min.js https://skullnrum.github.io/assets/hidden-passage.js https://skullnrum.pirateking1702.workers.dev/assets/hidden-passage.js https://skullnrum.github.io/assets/restricted-archive.js https://skullnrum.pirateking1702.workers.dev/assets/restricted-archive.js https://skullnrum.github.io/assets/public-shore.js https://skullnrum.pirateking1702.workers.dev/assets/public-shore.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ivemrhhnlkabqnocreho.supabase.co; media-src 'self' blob: data: https://ivemrhhnlkabqnocreho.supabase.co; connect-src 'self' https://ivemrhhnlkabqnocreho.supabase.co wss://ivemrhhnlkabqnocreho.supabase.co https://*.livekit.cloud wss://*.livekit.cloud https://*.livekit.io wss://*.livekit.io https://cdn.jsdelivr.net/npm/livekit-client@2.25.0/dist/livekit-client.e2ee.worker.js; worker-src blob:; frame-src https://challenges.cloudflare.com; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="SKULLNRUM — official artist website. Music, artwork and The Crew. When you die all that’s left is bones.">
@@ -1507,6 +1507,193 @@ body.tx-scroll-lock{position:fixed;inset:0;width:100%;margin:0}
  #crew-home #relic-player.eclipse-arrival .archive-console{animation:restrictedReveal .68s .92s both}
  #crew-home #relic-settings[open] #voyage-cabinet>*{animation:restrictedReveal .65s ease-out both}
 }
+</style>
+<style id="desktop-profile-feed">
+/* The short founder credit remains part of the compact layout. */
+#crew-home .post-name > .post-tier{display:none}
+
+@media (min-width:1000px) and (hover:hover) and (pointer:fine){
+ /* Keep the header, toolbar and posts on the same desktop gutters. */
+ #crew-home:has(> :is(#member-profile,#feed-section):not([hidden])){
+  --post-portrait:clamp(80px,5.6vw,116px);
+  --post-name:clamp(24px,1.72vw,37px);
+  --post-meta:clamp(16px,1.13vw,22px);
+  --post-space:clamp(28px,2.65vw,62px);
+  --post-gap:clamp(26px,3.4vw,94px);
+  --post-credit:max(304px,30%);
+  background:
+   radial-gradient(ellipse 78% 66svh at 27% 32svh,#300d1285,transparent 85%),
+   radial-gradient(ellipse 68% 64svh at 87% 26svh,#230d115e,transparent 90%),
+   #070405;
+ }
+ #crew-home :is(#member-profile,#feed-section):not([hidden]){
+  width:100%;max-width:none;margin:0;padding:0 0 42px;
+ }
+
+ /* Place the portrait beside the member details. The column grows with the bio. */
+ #crew-home #member-profile>.identity-toolbar{margin:12px 0 0;z-index:3}
+ #crew-home #member-detail:has(>.identity-avatar){
+  --portrait:clamp(218px,min(21vw,32svh),448px);
+  --halo:clamp(30px,4vw,84px);
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  min-height:calc(var(--portrait) + 2 * var(--halo));
+  width:100%;max-width:none;margin:0;padding:var(--halo) 3% var(--halo) 37%;
+  text-align:left;position:relative;isolation:isolate;
+ }
+ #crew-home #member-detail:has(>.identity-avatar)::before,
+ #crew-home #member-detail>.identity-avatar{
+  position:absolute;left:17%;top:50%;transform:translate(-50%,-50%);margin:0;
+  width:var(--portrait);height:var(--portrait);border-radius:50%;
+ }
+ #crew-home #member-detail:has(>.identity-avatar)::before{
+  background:none;pointer-events:none;z-index:-1;
+  box-shadow:0 0 0 calc(var(--portrait)*.065) #240c100d,
+   0 0 0 calc(var(--portrait)*.065 + 1px) #85333a61,
+   0 0 0 calc(var(--portrait)*.145) #16090e,
+   0 0 0 calc(var(--portrait)*.145 + 1px) #85333a4d,
+   0 0 90px calc(var(--portrait)*.16) #550b163d;
+ }
+ #crew-home #member-detail>.identity-avatar{
+  background:#040203;border-color:#84343d;object-fit:cover;box-shadow:0 0 42px #82132159;
+ }
+ #crew-home #member-detail>h2{
+  max-width:100%;font-size:clamp(42px,3.6vw,84px);letter-spacing:.045em;
+  line-height:1.14;color:#f8eee2;margin:0 0 .24em;overflow-wrap:anywhere;
+ }
+ #crew-home #member-detail h2 button.insignia-trigger{
+  font:inherit;line-height:1;width:.88em;height:1em;vertical-align:-.14em;margin:0 0 0 .18em;
+ }
+ #crew-home #member-detail h2 .insignia-inline{width:.78em;height:.78em;transform:none}
+ #crew-home #member-detail h2 .insignia-trigger:has([src^="assets/founders-sun.svg"]){width:1em}
+ #crew-home #member-detail h2 .insignia-inline[src^="assets/founders-sun.svg"]{
+  width:1em;height:1em;border-radius:0;transform:none;
+ }
+ #crew-home #member-detail .member-tier{
+  font-size:clamp(15px,1.12vw,23px);letter-spacing:.21em;line-height:1.5;margin:0 0 6px;color:#cea9a1;
+ }
+ #crew-home #member-detail .tier-founder{color:#e5a298}
+ #crew-home #member-detail .presence-label{font-size:var(--post-meta);margin:0 0 1.1em;color:#b9a9a5}
+ #crew-home #member-detail .presence-label.is-online{color:#92c69b}
+ #crew-home #member-detail .member-bio{
+  font-size:clamp(21px,1.6vw,34px);line-height:1.5;max-width:min(100%,58ch);margin:0 0 .7em;color:#ebdbcf;
+ }
+ #crew-home #member-detail .member-joined{font-size:clamp(15px,1vw,20px);color:#b5a49e;margin:0}
+ #crew-home #member-detail .friend-controls:not(:empty){max-width:100%;margin:18px 0 0}
+ #crew-home #member-detail .friend-buttons.cremate-actions{justify-content:flex-start}
+ #crew-home #member-detail .friend-controls :is(button,p,.crewmate-label){font-size:clamp(15px,1vw,19px)}
+ #crew-home #member-profile .profile-post-heading{
+  border-top:1px solid #663036;padding:24px 0 0;color:#dfc4b8;font-size:clamp(15px,1.06vw,21px);
+ }
+ #crew-home #profile-post-status:empty{display:none}
+ #crew-home #profile-post-status{text-align:left}
+
+ /* Keep refresh and Write together. An expanded composer gets its own row. */
+ #crew-home #feed-section:not([hidden]){padding-top:clamp(16px,2.2vh,36px)}
+ #crew-home #feed-section .quiet-composer:has(#composer-toggle[aria-expanded=false]){
+  float:right;width:auto;margin:0 0 0 16px;
+ }
+ #crew-home #feed-section .quiet-feed-tools{min-height:48px}
+ #crew-home #feed-section #feed-list{clear:both;padding-top:14px}
+ #crew-home #feed-section #refresh-feed{height:46px;color:#bba6a2}
+ #crew-home #feed-section #refresh-feed svg{width:23px;height:23px}
+ #crew-home #feed-section .quiet-composer #composer-toggle[aria-expanded]{height:48px;padding-inline:21px}
+ #crew-home #feed-section #composer-toggle[aria-expanded]::after{font-size:clamp(19px,1.2vw,24px)}
+ #crew-home #feed-section .quiet-composer #post-form:not([hidden]){
+  margin:16px 0 0 auto;width:min(100%,max(760px,68%));padding:24px;
+ }
+
+ /* One byline column for both feeds. Keep media, replies and reactions under the post. */
+ #crew-home :is(#feed-list,#profile-post-list)>article{
+  position:relative;display:grid;isolation:isolate;min-width:0;
+  grid-template-columns:var(--post-credit) minmax(0,1fr);
+  grid-template-rows:auto auto auto auto auto;column-gap:var(--post-gap);
+  align-items:start;text-align:left;padding:var(--post-space) 0;
+  scroll-margin-top:calc(var(--abyss-header) + 14px);
+ }
+ #crew-home :is(#feed-list,#profile-post-list)>article+article{border-top:1px solid #442126}
+ #crew-home :is(#feed-list,#profile-post-list)>article:not(:last-child)::after{display:none}
+ #crew-home :is(#feed-list,#profile-post-list)>article:has(.post-more[open]){z-index:3}
+ #crew-home :is(#feed-list,#profile-post-list)>article>.post-head{display:contents}
+ #crew-home :is(#feed-list,#profile-post-list)>article>.post-head>.post-identity{
+  grid-column:1;grid-row:1/4;display:flex;flex-direction:row;
+  align-items:center;justify-content:flex-start;align-self:start;gap:clamp(14px,1.15vw,26px);
+  width:fit-content;max-width:100%;min-width:0;text-align:left;position:static;
+ }
+ #crew-home :is(#feed-list,#profile-post-list)>article>.post-head img.post-avatar{
+  width:var(--post-portrait);height:var(--post-portrait);flex:0 0 var(--post-portrait);
+  margin:0;object-fit:cover;border:1px solid #65373a;border-radius:50%;background:#080606;
+ }
+ #crew-home #feed-list>article>.post-head img.post-avatar.echo-online{
+  animation:none;filter:none;box-shadow:0 0 0 2px #a42835,0 0 17px #89192454;
+ }
+ #crew-home :is(#feed-list,#profile-post-list)>article>.post-head .post-name{
+  min-width:0;max-width:none;flex:0 1 auto;text-align:left;position:static;
+ }
+ #crew-home :is(#feed-list,#profile-post-list)>article>.post-head .post-author{
+  color:#f5e8d9;font:var(--post-name)/1.18 "Almendra SC",Georgia,serif;overflow-wrap:anywhere;
+ }
+ #crew-home #feed-list>article>.post-head .post-author::before{content:none}
+ #crew-home :is(#feed-list,#profile-post-list) .post-author img.personal-sigil-sun{
+  width:1.04em;height:1.04em;vertical-align:-.16em;margin-right:.25em;transform:none;border-radius:0;
+ }
+ #crew-home :is(#feed-list,#profile-post-list) .post-name>.post-tier{
+  display:inline;font:var(--post-meta)/1.5 "Almendra",Georgia,serif;color:#e2b193;
+ }
+ #crew-home :is(#feed-list,#profile-post-list)>article>.post-head time{
+  display:inline;color:#bcaeaa;font:var(--post-meta)/1.5 "Almendra",Georgia,serif;margin:0;
+ }
+ #crew-home .post-name time .compact-credit{display:none}
+ #crew-home :is(#feed-list,#profile-post-list)>article>.post-head>.post-more{
+  position:absolute;top:var(--post-space);right:0;z-index:1;
+ }
+ #crew-home :is(#feed-list,#profile-post-list)>article>.post-head>.post-more summary{color:#c6aaa2}
+ #crew-home :is(#feed-list,#profile-post-list)>article>.post-head>.post-more svg{width:26px;height:26px}
+ #crew-home :is(#feed-list,#profile-post-list)>article>:not(.post-head){
+  grid-column:2;min-width:0;order:0;max-width:calc(100% - 60px);justify-self:start;
+ }
+ #crew-home :is(#feed-list,#profile-post-list)>article>.post-body{
+  grid-row:1;width:100%;max-width:min(64ch,100% - 60px);margin:0;text-align:left;
+  font:clamp(24px,1.75vw,37px)/1.4 "Almendra",Georgia,serif;color:#f1e6d8;
+ }
+ #crew-home :is(#feed-list,#profile-post-list)>article>img.post-image{
+  grid-row:2;width:auto;height:auto;max-height:72svh;object-fit:contain;align-self:start;
+  margin:0;background:none;border-radius:4px;
+ }
+ #crew-home :is(#feed-list,#profile-post-list)>article>.post-body+img.post-image{margin-top:18px}
+ #crew-home :is(#feed-list,#profile-post-list)>article>.post-actions{
+  grid-row:3;display:flex;width:auto;margin:10px 0 0;gap:20px;justify-content:flex-start;
+ }
+ #crew-home :is(#feed-list,#profile-post-list)>article>.post-actions button{
+  gap:8px;font:clamp(17px,1.15vw,23px)/1.2 "Almendra",Georgia,serif;padding:6px 0;color:#d0b5a2;
+ }
+ #crew-home :is(#feed-list,#profile-post-list)>article>.post-actions button[aria-pressed=true]{color:#e55662}
+ #crew-home :is(#feed-list,#profile-post-list)>article>.post-actions button svg{width:25px;height:25px}
+ #crew-home :is(#feed-list,#profile-post-list)>article>.interaction-note{grid-row:4;text-align:left}
+ #crew-home :is(#feed-list,#profile-post-list)>article>.comment-thread{
+  grid-row:5;width:min(100%,960px);margin:12px 0 0;text-align:left;
+ }
+ #crew-home :is(#feed-list,#profile-post-list) .comment-thread .comment-row .comment-identity img{
+  width:38px;height:38px;flex:none;
+ }
+ #crew-home :is(#feed-list,#profile-post-list) .comment-thread .comment-identity strong{font-size:20px}
+ #crew-home #feed-list .comment-thread .comment-row::before{left:18px;top:48px}
+ #crew-home #feed-list .comment-thread .comment-row p{margin-left:48px}
+
+ /* Keep the founder pin tied to the author and reserve a clean line for it. */
+ #crew-home #feed-list>article:has(>.post-head .dead-air-pin){
+  padding-top:calc(var(--post-space) + 38px);
+ }
+ #crew-home #feed-list>article:has(>.post-head .dead-air-pin)::before{
+  content:"";position:absolute;inset:0 calc(-1 * var(--desktop-gutter));z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,#370d152e,#57171d38 55%,#300b1320);
+  border-block:1px solid #95444938;
+ }
+ #crew-home #feed-list>article>.post-head .dead-air-pin{
+  top:calc(var(--post-space) - 3px);left:0;font-size:clamp(15px,1vw,19px);color:#df827c;gap:8px;
+ }
+ #crew-home #feed-list>article>.post-head .dead-air-pin svg{width:16px;height:16px}
+ #crew-home #feed-list>article:has(.dead-air-pin)>.post-body{font-size:clamp(34px,2.65vw,56px);line-height:1.2}
+}
 </style></head>
 <body><dialog id="crew-initiation" aria-labelledby="crew-initiation-welcome" aria-describedby="crew-initiation-words"><div class="initiation-composition"><p id="crew-initiation-words">The sun shines<br> on the righteous<br> and the unrighteous.</p><h2 id="crew-initiation-welcome">Welcome to <span>SKULLNRUM.</span></h2><button id="crew-initiation-continue" type="button" autofocus>Continue</button></div></dialog><dialog id="insignia-detail-dialog" aria-labelledby="insignia-detail-name"><div id="insignia-detail-art-wrap"><img id="insignia-detail-art" alt="" draggable="false"></div><h2 id="insignia-detail-name"></h2><p id="insignia-detail-earned"></p><button id="insignia-detail-close" type="button" autofocus>Close</button></dialog><dialog id="mfa-dialog"><h2 id="mfa-title">Two-factor authentication</h2><p id="mfa-info"></p><img id="mfa-qr" alt="Authenticator setup QR code" hidden><p id="mfa-secret" hidden></p><label id="mfa-label" hidden>Six-digit code <input id="mfa-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label><button id="mfa-action" type="button">Set up authenticator</button><button id="mfa-close" type="button">Close</button><p id="mfa-status" role="status"></p></dialog>
 <main>
@@ -1801,11 +1988,12 @@ menuPanel.addEventListener('click',e=>{if(e.target===menuPanel){const r=menuPane
  function echoTime(value){const when=new Date(value),minutes=Math.max(0,Math.floor((Date.now()-when.getTime())/60000));return minutes<1?'Now':minutes<60?minutes+'m':minutes<1440?Math.floor(minutes/60)+'h':minutes<10080?Math.floor(minutes/1440)+'d':when.toLocaleDateString(undefined,{month:'short',day:'numeric'});}
  async function loadSignals(){const recipient=currentProfile?.id;if(!recipient)return;const v=++signalVersion;const {data,error}=await db.from('signals').select('id,kind,actor_id,post_id,comment_id,declaration_id,relic_id,transmission_id,is_read,created_at').eq('recipient_id',recipient).order('created_at',{ascending:false}).order('id',{ascending:false}).limit(signalLimit+1);if(v!==signalVersion||currentProfile?.id!==recipient)return;if(error){signalStatus.textContent='Signals unavailable. Try refreshing.';return;}const ids=[...new Set(data.map(x=>x.actor_id).filter(Boolean))];const people=ids.length?await db.from('profiles').select('id,username').in('id',ids):{data:[]};if(v!==signalVersion||currentProfile?.id!==recipient)return;const names=new Map((people.data||[]).map(p=>[p.id,p.username]));signalList.replaceChildren();signalStatus.textContent=data.length?'':'No signals have reached you.';signalMore.hidden=data.length<=signalLimit;for(const s of data.slice(0,signalLimit)){const row=document.createElement('article'),b=document.createElement('button'),date=document.createElement('small');row.className=(s.is_read?'':'unread ')+s.kind;b.type='button';b.className='signal-open';const who=names.get(s.actor_id)||'A crewmate';const glyph=document.createElement('span'),copy=document.createElement('span'),name=document.createElement('span'),action=document.createElement('span'),meta=document.createElement('span');glyph.className='echo-glyph';glyph.innerHTML=echoGlyph(s.kind);copy.className='echo-copy';name.className='echo-name';name.textContent=s.kind==='broadcast_live'?'The Transmission':s.kind==='declaration'?'Word of Thy Captain':who;action.className='echo-action';action.textContent=s.kind==='broadcast_live'?'The Captain is live':s.kind==='relic_mark'?'Left a mark on '+(s.relic_id==='relic-01'?'Relic I':s.relic_id==='relic-02'?'Relic II':s.relic_id):s.kind==='declaration'?'A new declaration':s.kind==='like'?'Liked your post':s.kind==='comment'?'Commented on your post':s.kind==='mention'?'Mentioned you in Live':s.kind==='transmission_reply'?'Replied to you in Live':'Sent you a signal';copy.append(name,action);meta.className='echo-meta';date.textContent=echoTime(s.created_at);date.title=new Date(s.created_at).toLocaleString();meta.append(date);if(!s.is_read){const dot=document.createElement('span');dot.className='echo-dot';dot.setAttribute('aria-hidden','true');meta.append(dot);b.setAttribute('aria-label',name.textContent+' — '+action.textContent+' — Unread — '+date.title);}b.append(glyph,copy,meta);b.onclick=async()=>{if(currentProfile?.id!==recipient)return;await markSignal(s.id);if(currentProfile?.id!==recipient)return;if(s.kind==='broadcast_live'){showView('chat');}else if((s.kind==='mention'||s.kind==='transmission_reply')&&s.transmission_id){showView('chat');txSignalTarget=s.transmission_id;await loadTransmission();}else if(s.kind==='relic_mark'){showView('restricted');const i=relicTracks.findIndex(t=>t.id===s.relic_id);if(i>=0&&i!==relicIndex)await relicSelect(i,false);}else if(s.declaration_id){showView('word');await loadWord(s.declaration_id);document.querySelector('[data-declaration-id="'+s.declaration_id+'"]')?.scrollIntoView({block:'center'});}else if(s.post_id){showView('feed');await loadFeed(null,s.post_id,s.comment_id);const el=document.querySelector('[data-comment-id="'+s.comment_id+'"]')||document.querySelector('[data-post-id="'+s.post_id+'"]');if(el){el.classList.add('signal-target');el.scrollIntoView({block:'center'});}}};row.append(b);if(!s.is_read){const read=document.createElement('button');read.type='button';read.className='signal-read echo-read';read.setAttribute('aria-label','Mark this signal as read');read.title='Mark this signal as read';read.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';read.onclick=async()=>{read.disabled=true;if(await markSignal(s.id))loadSignals();else read.disabled=false;};row.append(read);}signalList.append(row);}await refreshSignalCount();}
  document.getElementById('signals-toggle').onclick=()=>showView('signals');document.getElementById('signals-refresh').onclick=()=>loadSignals();signalMore.onclick=()=>{signalLimit+=40;loadSignals();};document.getElementById('signals-read-all').onclick=async()=>{const id=currentProfile?.id;if(!id)return;const {error}=await db.from('signals').update({is_read:true}).eq('recipient_id',id).eq('is_read',false);if(error){signalStatus.textContent='Unable to mark all as read.';return;}await loadSignals();};
+ function memberRoleLabel(p){return p.role==='owner'?'Founder · Owner':p.is_wing?'The Wings':'The Crew';}
  let memberVersion=0,activeView='feed';function updateSectionTitle(view){const labels={feed:'Dead Air',crew:'THE CREW',profile:'PROFILE',edit:'PROFILE',chat:'LIVE',bottle:'MESSAGE IN THE BOTTLE',restricted:'',signals:'SIGNALS',word:'WORD OF THY CAPTAIN',captain:'CAPTAIN’S QUARTERS'};const heading=document.getElementById('section-title');heading.textContent=labels[view]??'SKULLNRUM';heading.classList.toggle('dead-air-title',view==='feed');heading.classList.remove('member-name-title');heading.classList.toggle('long-title',view==='word'||view==='captain'||view==='bottle');}function showView(view){closeInsigniaDetail();if(view!=='restricted'||!eclipseCommitting)cancelEclipse();if(view==='captain'&&currentProfile?.role!=='owner')return;if(view!=='chat')leaveTransmission();updateSectionTitle(view);home.classList.toggle('relic-view',view==='restricted');if(view==='restricted'){showRelicMark();relicPreview();}document.getElementById('relic-player').hidden=view!=='restricted';document.getElementById('signals-panel').hidden=view!=='signals';document.getElementById('bottle-panel').hidden=view!=='bottle';if(view==='bottle')openBottleInbox();else leaveBottle();if(view==='edit'){loadBottlePreferences();loadInsignias();loadPersonalSigil();}if(view==='signals'){signalLimit=40;loadSignals();}if(view==='captain'&&currentProfile?.role!=='owner')return;document.getElementById('captain-panel').hidden=view!=='captain';document.getElementById('word-panel').hidden=view!=='word';if(view==='captain')loadCaptain();if(view==='word')loadWord();if(view==='profile'&&currentProfile){openMember(currentProfile.id);return;}memberVersion++;profileFeedVersion++;activeView=view;document.getElementById('member-profile').hidden=true;document.getElementById('transmission-panel').hidden=view!=='chat';if(view==='chat')openTransmission();document.getElementById('crew-search').hidden=view!=='crew';const isFeed=view==='feed';document.getElementById('crew-directory').hidden=view!=='crew';if(view==='crew')loadDirectory();document.getElementById('feed-section').hidden=!isFeed;document.getElementById('coming-view').hidden=isFeed||view==='edit'||view==='crew'||view==='captain'||view==='word'||view==='signals'||view==='restricted'||view==='bottle'||view==='chat';panel.hidden=view!=='edit';const titles={chat:'',bottle:'',crew:'The Crew',restricted:'Restricted'};document.getElementById('coming-title').textContent=titles[view]||'';document.getElementById('coming-text').textContent=view==='crew'?'Find members using the search above. Friend requests are not open yet.':view==='chat'?'Live broadcasts and crew chat are not open yet.':view==='bottle'?'Private correspondence is not open yet.':'Not open yet.';}
  const memberPanel=document.getElementById('member-profile'),memberDetail=document.getElementById('member-detail');let returnView='feed';
  document.getElementById('member-back').onclick=()=>showView(returnView);
  async function openMember(id){cancelEclipse();if(!currentProfile)return;leaveTransmission();updateSectionTitle('profile');home.classList.remove('relic-view');document.getElementById('relic-player').hidden=true;document.getElementById('signals-panel').hidden=true;document.getElementById('bottle-panel').hidden=true;leaveBottle();if(memberPanel.hidden)returnView=activeView==='edit'||activeView==='profile'?'feed':activeView;activeView='profile';profileFeedVersion++;profilePostList.replaceChildren();profilePostStatus.textContent='';profileMore.hidden=true;const v=++memberVersion;memberPanel.hidden=false;document.getElementById('captain-panel').hidden=true;document.getElementById('word-panel').hidden=true;document.getElementById('crew-directory').hidden=true;panel.hidden=true;document.getElementById('feed-section').hidden=true;document.getElementById('coming-view').hidden=true;document.getElementById('crew-search').hidden=true;document.getElementById('member-tools').replaceChildren();memberDetail.textContent='Finding a soul…';window.scrollTo(0,0);
- const {data:p,error}=await db.from('profiles').select('id,username,role,is_wing,avatar_url,bio,created_at,personal_sigil').eq('id',id).single();if(v!==memberVersion)return;if(error||!p){memberDetail.textContent='This member is unavailable.';return;}const heading=document.getElementById('section-title');if(p.id!==currentProfile.id){heading.textContent=p.username.toUpperCase();heading.classList.toggle('long-title',p.username.length>12);heading.classList.add('member-name-title');}memberDetail.replaceChildren();{const im=document.createElement('img');im.className='identity-avatar';im.src=avatars.includes(p.avatar_url)?p.avatar_url:'assets/IMG_2298.jpeg';im.alt='Member avatar';memberDetail.append(im);}const name=document.createElement('h2'),tier=document.createElement('p'),bio=document.createElement('p');name.textContent=p.username;appendPersonalSigil(name,p,false);tier.className='member-tier '+(p.role==='owner'?'tier-founder':p.is_wing?'tier-wings':'tier-crew');tier.textContent=p.role==='owner'?'Founder · Owner':p.is_wing?'The Wings':'The Crew';bio.className='member-bio';bio.textContent=p.bio||'';bio.hidden=!p.bio;const joined=document.createElement('p');joined.className='member-joined';joined.textContent='Member since '+new Date(p.created_at).toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});const presence=document.createElement('p');presence.className='presence-label';presence.dataset.presenceId=p.id;memberDetail.append(name,tier,presence,bio,joined);paintMemberInsignias(p.id,name,v);refreshPresence();const controls=document.createElement('div');controls.className='friend-controls';memberDetail.append(controls);const tools=document.getElementById('member-tools');if(p.id===currentProfile.id){controls.hidden=true;const edit=friendshipButton('Edit Profile',()=>showView('edit'));edit.className='identity-icon';edit.setAttribute('aria-label','Edit Profile');edit.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M5 19l4-1 11-11-4-4L5 14Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';tools.append(edit);}else{const menu=document.createElement('details'),summary=document.createElement('summary'),secondary=document.createElement('div'),actions=document.createElement('div');menu.className='identity-actions';summary.setAttribute('aria-label','Member actions');summary.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg>';actions.className='identity-action-list';actions.append(secondary,reportButton('profile',p.id));menu.append(summary,actions);tools.append(menu);renderFriendControls(p.id,controls,p.role==='owner',secondary);}profileAuthor=p.id;profileLimit=30;loadProfilePosts();}
+ const {data:p,error}=await db.from('profiles').select('id,username,role,is_wing,avatar_url,bio,created_at,personal_sigil').eq('id',id).single();if(v!==memberVersion)return;if(error||!p){memberDetail.textContent='This member is unavailable.';return;}const heading=document.getElementById('section-title');if(p.id!==currentProfile.id){heading.textContent=p.username.toUpperCase();heading.classList.toggle('long-title',p.username.length>12);heading.classList.add('member-name-title');}memberDetail.replaceChildren();{const im=document.createElement('img');im.className='identity-avatar';im.src=avatars.includes(p.avatar_url)?p.avatar_url:'assets/IMG_2298.jpeg';im.alt='Member avatar';memberDetail.append(im);}const name=document.createElement('h2'),tier=document.createElement('p'),bio=document.createElement('p');name.textContent=p.username;appendPersonalSigil(name,p,false);tier.className='member-tier '+(p.role==='owner'?'tier-founder':p.is_wing?'tier-wings':'tier-crew');tier.textContent=memberRoleLabel(p);bio.className='member-bio';bio.textContent=p.bio||'';bio.hidden=!p.bio;const joined=document.createElement('p');joined.className='member-joined';joined.textContent='Member since '+new Date(p.created_at).toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});const presence=document.createElement('p');presence.className='presence-label';presence.dataset.presenceId=p.id;memberDetail.append(name,tier,presence,bio,joined);paintMemberInsignias(p.id,name,v);refreshPresence();const controls=document.createElement('div');controls.className='friend-controls';memberDetail.append(controls);const tools=document.getElementById('member-tools');if(p.id===currentProfile.id){controls.hidden=true;const edit=friendshipButton('Edit Profile',()=>showView('edit'));edit.className='identity-icon';edit.setAttribute('aria-label','Edit Profile');edit.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M5 19l4-1 11-11-4-4L5 14Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';tools.append(edit);}else{const menu=document.createElement('details'),summary=document.createElement('summary'),secondary=document.createElement('div'),actions=document.createElement('div');menu.className='identity-actions';summary.setAttribute('aria-label','Member actions');summary.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg>';actions.className='identity-action-list';actions.append(secondary,reportButton('profile',p.id));menu.append(summary,actions);tools.append(menu);renderFriendControls(p.id,controls,p.role==='owner',secondary);}profileAuthor=p.id;profileLimit=30;loadProfilePosts();}
  const directory=document.getElementById('directory-list'),directoryStatus=document.getElementById('directory-status'),directoryMore=document.getElementById('directory-more');let directoryTab='friends',directoryLimit=50,directoryVersion=0;
  function friendshipDate(f){return f.accepted_at?'Friends since '+new Date(f.accepted_at).toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'}):'Friends';}
  function friendshipButton(label,action){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=action;return b;}
@@ -2324,7 +2512,7 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
   if(!currentProfile)return;
   const personal=!!authorId,version=personal?++profileFeedVersion:++feedVersion,feed=personal?profilePostList:document.getElementById('feed-list'),feedStatus=personal?profilePostStatus:document.getElementById('feed-status'),more=personal?profileMore:document.getElementById('more-posts'),limit=personal?profileLimit:feedLimit;
   if(!quiet)feedStatus.textContent='Listening…';
-  let query=db.from('posts').select('id,author_id,body,image_path,created_at,is_pinned,profiles!posts_author_id_fkey(username,avatar_url,role,personal_sigil)');if(personal)query=query.eq('author_id',authorId);if(targetId)query=query.eq('id',targetId);if(!personal&&!targetId)query=query.order('pin_sort_at',{ascending:true,nullsFirst:false});const {data,error}=await query.order('created_at',{ascending:false}).order('id',{ascending:false}).limit(limit+1);
+  let query=db.from('posts').select('id,author_id,body,image_path,created_at,is_pinned,profiles!posts_author_id_fkey(username,avatar_url,role,is_wing,personal_sigil)');if(personal)query=query.eq('author_id',authorId);if(targetId)query=query.eq('id',targetId);if(!personal&&!targetId)query=query.order('pin_sort_at',{ascending:true,nullsFirst:false});const {data,error}=await query.order('created_at',{ascending:false}).order('id',{ascending:false}).limit(limit+1);
   if(version!==(personal?profileFeedVersion:feedVersion))return;
   if(error){if(!quiet)feedStatus.textContent='Feed unavailable. Try refreshing.';return;}
   const sig=JSON.stringify(data);if(quiet&&(feed.dataset.liveSignature===sig||feed.querySelector('.comment-thread:not([hidden]),.post-more[open]')))return;feed.dataset.liveSignature=sig;feed.dataset.liveTarget=targetId||'';feed.replaceChildren();more.hidden=data.length<=limit;
@@ -2334,7 +2522,22 @@ workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worke
    article.dataset.postId=p.id;head.className='post-head';author.className='post-author';body.className='post-body';
    const avatar=p.profiles?.avatar_url,identity=document.createElement('div');identity.className='post-identity';name.className='post-name';
    if(avatars.includes(avatar)){const img=document.createElement('img');img.className='post-avatar';img.src=avatar;img.alt='';if(!personal)img.dataset.echoPresence=p.author_id;identity.append(img);}
-   author.textContent=p.profiles?.username||'Unknown member';appendPersonalSigil(author,p.profiles);time.dateTime=p.created_at;time.title=new Date(p.created_at).toLocaleString();time.textContent=(p.profiles?.role==='owner'?'Founder · ':'')+echoTime(p.created_at);name.append(author,time);if(!personal&&p.is_pinned){const pinLabel=document.createElement('span');pinLabel.className='dead-air-pin';pinLabel.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 5 5-3 1-4 4 1 4-2 2-8-8 2-2 4 1 4-4zM9 15l-6 6"/></svg> Pinned by Founder';name.append(pinLabel);}identity.append(name);memberLink(identity,p.author_id);const postMenu=postMoreMenu();postMenu.panel.append(friendshipButton('View profile',()=>openMember(p.author_id)));if(p.author_id!==currentProfile.id){const report=reportButton('post',p.id);report.textContent='Report post';postMenu.panel.append(report);}head.append(identity,postMenu.d);body.textContent=p.body;article.append(head);if(p.body)article.append(body);
+   author.textContent=p.profiles?.username||'Unknown member';appendPersonalSigil(author,p.profiles);time.dateTime=p.created_at;time.title=new Date(p.created_at).toLocaleString();
+   name.append(author);
+   if(p.profiles){
+    const tier=document.createElement('span');
+    tier.className='post-tier';
+    tier.textContent=memberRoleLabel(p.profiles)+' · ';
+    name.append(tier);
+    if(p.profiles.role==='owner'){
+     const credit=document.createElement('span');
+     credit.className='compact-credit';
+     credit.textContent='Founder · ';
+     time.append(credit);
+    }
+   }
+   time.append(echoTime(p.created_at));name.append(time);
+   if(!personal&&p.is_pinned){const pinLabel=document.createElement('span');pinLabel.className='dead-air-pin';pinLabel.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 5 5-3 1-4 4 1 4-2 2-8-8 2-2 4 1 4-4zM9 15l-6 6"/></svg> Pinned by Founder';name.append(pinLabel);}identity.append(name);memberLink(identity,p.author_id);const postMenu=postMoreMenu();postMenu.panel.append(friendshipButton('View profile',()=>openMember(p.author_id)));if(p.author_id!==currentProfile.id){const report=reportButton('post',p.id);report.textContent='Report post';postMenu.panel.append(report);}head.append(identity,postMenu.d);body.textContent=p.body;article.append(head);if(p.body)article.append(body);
    if(p.image_path){const img=document.createElement('img');img.className='post-image';img.alt='Community post image';img.loading='lazy';article.append(img);db.storage.from('post-images').createSignedUrl(p.image_path,3600).then(({data,error})=>{if(!error&&data?.signedUrl)img.src=data.signedUrl;else img.alt='Image unavailable. Refresh feed to retry.';}).catch(()=>{img.alt='Image unavailable.';});}
    if(!personal&&currentProfile.role==='owner'){const pinButton=friendshipButton(p.is_pinned?'Unpin post':'Pin post',async()=>{if(pinButton.disabled||currentProfile?.role!=='owner')return;pinButton.disabled=true;try{const {data:updated,error}=await db.from('posts').update({is_pinned:!p.is_pinned}).eq('id',p.id).select('id,is_pinned').maybeSingle();if(error||!updated||updated.is_pinned===p.is_pinned){feedStatus.textContent='Unable to change pin. Refresh and try again.';return;}await loadFeed();}catch{feedStatus.textContent='Unable to change pin. Refresh and try again.';}finally{pinButton.disabled=false;}});postMenu.panel.append(pinButton);}
    if(currentProfile.role==='owner'||currentProfile.id===p.author_id){const del=document.createElement('button');del.type='button';del.className='post-delete';del.textContent='Delete post';del.onclick=async()=>{if(!confirm('Delete this post permanently?'))return;del.disabled=true;const {error}=await db.from('posts').delete().eq('id',p.id);if(error){feedStatus.textContent='Unable to delete post.';del.disabled=false;return;}if(p.image_path){const cleanup=await db.storage.from('post-images').remove([p.image_path]);if(cleanup.error){await loadFeed(authorId);if(personal)loadFeed();feedStatus.textContent='Post deleted; image cleanup failed.';return;}}await loadFeed(authorId);if(personal)loadFeed();};postMenu.panel.append(del);}
