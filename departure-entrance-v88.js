@@ -1,0 +1,33 @@
+(()=>{'use strict';
+const root=document.documentElement,overlay=document.getElementById('departure-intro'),frame=document.getElementById('departure-frame'),video=document.getElementById('departure-video'),prompt=document.getElementById('departure-prompt'),key='skullnrum-departure-seen-v88-pcfix';
+const query=new URLSearchParams(location.search),replay=query.get('departure')==='1'&&Array.from(query.keys()).every(k=>k==='departure'||k==='v');
+root.dataset.departureState='initialized';
+if(!overlay||!frame||!video||!prompt||location.hash||(!replay&&(location.search||matchMedia('(prefers-reduced-motion: reduce)').matches))){root.dataset.departureState='skipped-route-or-preference';return;}
+if(!replay){try{if(localStorage.getItem(key)||sessionStorage.getItem(key)){root.dataset.departureState='already-seen';return;}}catch(e){}}
+let closed=false,fading=false,aligned=false,started=false,blockedSound=false,request=0,watchdog=0,deadline=0,fadeTimer=0,locked=[],raf=0,artBounds=null;
+function remember(){try{localStorage.setItem(key,'1');}catch(e){}try{sessionStorage.setItem(key,'1');}catch(e){}}
+function clearWatch(){clearTimeout(watchdog);clearTimeout(deadline);}
+function cleanup(){if(closed)return;root.dataset.departureState='finished';closed=true;request++;clearWatch();clearTimeout(fadeTimer);cancelAnimationFrame(raf);video.pause();overlay.hidden=true;video.removeAttribute('src');video.load();root.classList.remove('departure-open');locked.forEach(el=>el.inert=false);if(overlay.contains(document.activeElement))document.activeElement.blur();}
+function measureArt(img){if(artBounds)return artBounds;if(!img.complete||!img.naturalWidth)return null;try{const w=img.naturalWidth,h=img.naturalHeight,ratio=Math.min(1,768/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*ratio));c.height=Math.max(1,Math.round(h*ratio));const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,c.width,c.height);const a=ctx.getImageData(0,0,c.width,c.height).data;let x0=c.width,y0=c.height,x1=0,y1=0;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){const i=(y*c.width+x)*4;if(a[i+3]>35&&(a[i]*.2126+a[i+1]*.7152+a[i+2]*.0722)>35){if(x<x0)x0=x;if(y<y0)y0=y;if(x+1>x1)x1=x+1;if(y+1>y1)y1=y+1;}}if(x1>x0&&y1>y0)artBounds=[x0/c.width,y0/c.height,x1/c.width,y1/c.height];}catch(e){}return artBounds;}
+function contain(w,h,iw,ih){const k=Math.min(w/iw,h/ih);return {x:(w-iw*k)/2,y:(h-ih*k)/2,w:iw*k,h:ih*k};}
+function register(){const img=document.querySelector('.skull-stage img.skull-art');if(!img||!img.naturalWidth||!video.videoWidth)return false;const b=measureArt(img);if(!b)return false;const r=img.getBoundingClientRect(),o=overlay.getBoundingClientRect();if(r.width<1||r.height<1||o.width<1||o.height<1)return false;const v=contain(o.width,o.height,video.videoWidth,video.videoHeight),a=contain(r.width,r.height,img.naturalWidth,img.naturalHeight);
+const src={x:v.x+v.w*560/1122,y:v.y+v.h*209.5/512,w:v.w*216/1122,h:v.h*295/512};
+const dst={x:r.left-o.left+a.x+a.w*(b[0]+b[2])/2,y:r.top-o.top+a.y+a.h*(b[1]+b[3])/2,w:a.w*(b[2]-b[0]),h:a.h*(b[3]-b[1])};
+const k=Math.min(5,Math.max(.2,Math.sqrt((dst.w/src.w)*(dst.h/src.h))));
+overlay.style.setProperty('--departure-scale',String(k));overlay.style.setProperty('--departure-x',(dst.x-src.x*k)+'px');overlay.style.setProperty('--departure-y',(dst.y-src.y*k)+'px');overlay.style.setProperty('--departure-veil-y',(v.y+v.h*.74)+'px');return true;}
+function dissolve(seen){if(seen)remember();if(closed||fading)return;fading=true;request++;clearWatch();prompt.hidden=true;overlay.classList.add('departure-fade');fadeTimer=setTimeout(cleanup,1250);}
+function finish(seen){if(closed)return;video.pause();dissolve(seen);}
+function offer(){if(closed||fading)return;root.dataset.departureState='awaiting-interaction';clearWatch();video.pause();prompt.hidden=false;deadline=setTimeout(()=>finish(false),20000);}
+function arm(){if(closed||fading)return;clearTimeout(watchdog);watchdog=setTimeout(()=>started?finish(false):offer(),12000);}
+function lock(){if(closed)return;locked=Array.from(document.body.children).filter(el=>el!==overlay&&!el.inert&&!['SCRIPT','STYLE','LINK'].includes(el.tagName));locked.forEach(el=>el.inert=true);window.scrollTo(0,0);try{overlay.focus({preventScroll:true});}catch(e){}const img=document.querySelector('.skull-stage img.skull-art');if(img){if(img.complete)measureArt(img);else img.addEventListener('load',()=>measureArt(img),{once:true});}}
+function tick(){if(closed||fading)return;if(!video.paused&&Number.isFinite(video.duration)&&video.duration>4){const left=video.duration-video.currentTime;if(!aligned&&left<=1.45&&left>0.55&&register()){aligned=true;overlay.classList.add('departure-register');}if(left<=.85){dissolve(true);return;}}raf=requestAnimationFrame(tick);}
+function play(allowSilent){if(closed||fading)return;const token=++request;prompt.hidden=true;clearTimeout(deadline);arm();deadline=setTimeout(()=>finish(false),60000);let p;try{p=video.play();}catch(e){p=Promise.reject(e);}if(p)p.catch(e=>{if(closed||fading||token!==request)return;if(allowSilent&&!video.muted&&e&&e.name==='NotAllowedError'){blockedSound=true;video.muted=true;play(false);}else offer();});}
+function activate(){if(closed||fading)return;if(video.error)video.load();if(blockedSound||video.muted||video.paused){blockedSound=false;video.muted=false;play(false);}}
+overlay.addEventListener('click',activate);overlay.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}});
+video.addEventListener('playing',()=>{if(closed||fading)return;started=true;root.dataset.departureState='playing';prompt.hidden=true;clearWatch();deadline=setTimeout(()=>finish(false),60000);cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);});
+video.addEventListener('waiting',arm);video.addEventListener('stalled',arm);video.addEventListener('timeupdate',()=>{if(!video.paused&&!video.seeking&&video.currentTime>0)clearTimeout(watchdog);});
+video.addEventListener('ended',()=>dissolve(true));video.addEventListener('error',()=>{if(closed||fading)return;offer();prompt.textContent='Tap anywhere to retry';});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!closed)finish(true);});addEventListener('pageshow',e=>{if(e.persisted)cleanup();});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lock,{once:true});else lock();
+video.defaultMuted=false;video.muted=false;try{video.volume=.65;}catch(e){}overlay.hidden=false;root.dataset.departureState='loading';root.classList.add('departure-open');video.src='https://pub-0f20c075f32947bbb7eb95b9d2fb96f8.r2.dev/SKULLNRUM-The-Departure-V8.8-Final-Synced.mp4';play(true);
+})();
